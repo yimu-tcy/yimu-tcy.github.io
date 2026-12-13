@@ -69,6 +69,6 @@ export function parseEnvConfigPatch(raw: string | undefined): ConfigPatch {
     return parsed as ConfigPatch;
   } catch (error) {
     const reason = error instanceof Error ? error.message : 'unknown error';
-    throw new Error(`[CONFIG] Failed to parse VITE_LOVE_CONFIG_JSON: ${reason}`);
+    throw new Error(`[CONFIG] Failed to parse VITE_FRIEND_CONFIG_JSON: ${reason}`);
   }
 }

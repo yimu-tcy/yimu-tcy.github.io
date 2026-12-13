@@ -1,15 +1,16 @@
 /* ═══════════════════════════════════════
-   Love Page — 主样式
+   Friend Page — 主样式
+   配色：深海蓝 + 波光青
    ═══════════════════════════════════════ */
 
 :root {
-  --pink: #ff6b9d;
-  --pink-light: #ff8fab;
-  --pink-deep: #ff4d7d;
-  --pink-glow: rgba(255, 107, 157, 0.4);
-  --gold: #ffd700;
-  --gold-soft: #ffe066;
-  --gold-glow: rgba(255, 215, 0, 0.3);
+  --aqua: #4aa8ff;
+  --aqua-light: #8fd3ff;
+  --aqua-deep: #1f6feb;
+  --aqua-glow: rgba(74, 168, 255, 0.4);
+  --spray: #9be8ff;
+  --spray-soft: #c9f6ff;
+  --spray-glow: rgba(155, 232, 255, 0.3);
   --section-gap: 2rem;
 }
 
@@ -25,47 +26,47 @@
 
 body {
   font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
-  background: #0a0a1a;
-  color: #fff;
+  background: #05101f;
+  color: #eaf6ff;
   overflow-x: hidden;
   min-height: 100vh;
   transition: background 0.4s ease, color 0.4s ease;
 }
 
 [data-theme='light'] body {
-  background: #fffbfc;
-  /* 暖白色 */
-  color: #2d2327;
-  /* 暖深灰色，玫瑰黑 */
+  background: #f3fbff;
+  /* 海面白蓝 */
+  color: #12293c;
+  /* 深海墨蓝 */
 }
 
 [data-theme='light'] .glass {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.86);
   /* 提高白底不透明度 */
-  border-color: rgba(255, 107, 157, 0.12);
-  box-shadow: 0 4px 16px rgba(214, 143, 168, 0.08);
+  border-color: rgba(74, 168, 255, 0.16);
+  box-shadow: 0 4px 16px rgba(31, 111, 235, 0.08);
   /* 增加柔和阴影 */
 }
 
-[data-theme='light'] .glass-gold {
-  background: rgba(255, 215, 0, 0.1);
-  border-color: rgba(255, 215, 0, 0.2);
-  box-shadow: 0 4px 16px rgba(215, 185, 0, 0.1);
+[data-theme='light'] .glass-spray {
+  background: rgba(155, 232, 255, 0.16);
+  border-color: rgba(56, 189, 248, 0.24);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.12);
 }
 
 [data-theme='light'] .anniversary-soon {
-  border-color: rgba(255, 165, 0, 0.4) !important;
-  background: rgba(255, 215, 0, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  background: rgba(155, 232, 255, 0.18) !important;
 }
 
 [data-theme='light'] .hero-names {
-  background: linear-gradient(135deg, #2d2327 20%, var(--pink-deep) 80%);
+  background: linear-gradient(135deg, #12293c 20%, var(--aqua-deep) 80%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 
 [data-theme='light'] .section-title {
-  color: #a3315d;
+  color: #1c5e86;
   /* 更显著 */
   font-weight: 600;
 }
@@ -76,54 +77,54 @@ body {
 [data-theme='light'] .text-white\/30,
 [data-theme='light'] .text-white\/40,
 [data-theme='light'] .text-white\/50 {
-  color: #6b5a61 !important;
+  color: #4f7189 !important;
   /* 次要文字色 */
 }
 
 [data-theme='light'] .today-summary-primary {
-  color: #3a2b31;
+  color: #173247;
 }
 
 [data-theme='light'] .today-summary-secondary {
-  color: #755e68;
+  color: #436a84;
 }
 
 [data-theme='light'] .today-summary-cta {
-  color: #7f2248;
-  border-color: rgba(255, 107, 157, 0.45);
-  background: linear-gradient(135deg, rgba(255, 107, 157, 0.18), rgba(255, 77, 125, 0.12));
+  color: #0f4f7a;
+  border-color: rgba(74, 168, 255, 0.45);
+  background: linear-gradient(135deg, rgba(74, 168, 255, 0.18), rgba(31, 111, 235, 0.12));
 }
 
 [data-theme='light'] .share-preview-subtitle {
-  color: #6f5a63;
+  color: #4d6d84;
 }
 
 [data-theme='light'] .share-preview-close {
-  color: #5f4a54;
-  border-color: rgba(77, 53, 63, 0.16);
-  background: rgba(77, 53, 63, 0.08);
+  color: #33566e;
+  border-color: rgba(23, 50, 71, 0.16);
+  background: rgba(23, 50, 71, 0.08);
 }
 
 [data-theme='light'] .share-preview-image-wrap {
-  border-color: rgba(77, 53, 63, 0.14);
-  background: rgba(77, 53, 63, 0.04);
+  border-color: rgba(23, 50, 71, 0.14);
+  background: rgba(23, 50, 71, 0.04);
 }
 
 [data-theme='light'] .text-white\/60,
 [data-theme='light'] .text-white\/90 {
-  color: #4a3a41 !important;
+  color: #23445c !important;
   /* 主要文字色，略浅于 body 色 */
 }
 
-[data-theme='light'] .text-pink-200\/60,
-[data-theme='light'] .text-pink-300\/50,
-[data-theme='light'] .text-pink-300\/70 {
-  color: #a3315d !important;
+[data-theme='light'] .text-sky-200\/60,
+[data-theme='light'] .text-sky-300\/50,
+[data-theme='light'] .text-sky-300\/70 {
+  color: #1c5e86 !important;
 }
 
 [data-theme='light'] .footer-main,
 [data-theme='light'] .footer-main p {
-  color: #725d67 !important;
+  color: #4a6b81 !important;
   /* 页脚文字色 */
 }
 
@@ -136,40 +137,40 @@ body {
 }
 
 [data-theme='light'] .footer-main a:hover {
-  color: #4d3b44 !important;
+  color: #173247 !important;
 }
 
 [data-theme='light'] .wish-text {
-  color: #2d2327;
+  color: #12293c;
   line-height: 1.6;
 }
 
 [data-theme='light'] .wish-item.done .wish-text {
-  color: #b0a4a9;
+  color: #9db4c4;
 }
 
 [data-theme='light'] .story-card .story-close,
 [data-theme='light'] .photo-wall-close {
-  background: rgba(45, 35, 39, 0.08);
-  color: #2d2327;
+  background: rgba(18, 41, 60, 0.08);
+  color: #12293c;
 }
 
 [data-theme='light'] .story-card .story-close:hover,
 [data-theme='light'] .photo-wall-close:hover {
-  background: rgba(45, 35, 39, 0.12);
+  background: rgba(18, 41, 60, 0.12);
 }
 
 [data-theme='light'] .story-card p,
 [data-theme='light'] .photo-wall-title {
-  color: #2d2327 !important;
+  color: #12293c !important;
   line-height: 1.8;
   /* 增强阅读性 */
 }
 
 [data-theme='light'] #loader {
-  background: #fffbfc;
+  background: #f3fbff;
 }
 
 [data-theme='light'] .loader-label {
-  color: #6b5a61;
+  color: #4f7189;
 }

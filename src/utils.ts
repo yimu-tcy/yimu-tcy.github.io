@@ -1,5 +1,5 @@
 /**
- * Love Page — 工具函数
+ * Friend Page — 工具函数
  */
 
 export function escapeHtml(s: string): string {

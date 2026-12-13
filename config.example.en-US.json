@@ -1,47 +1,53 @@
 {
-  "boy": "John",
-  "girl": "Jane",
-  "loveDate": "2020-01-01",
-  "marriageDate": "2022-05-20",
+  "nameA": "Cheng",
+  "nameB": "Xi",
+  "meetDate": "2016-09-01",
+  "friendDate": "2017-06-18",
   "milestones": [
     {
-      "date": "2020-01-01",
-      "label": "First Date",
-      "icon": "💕",
-      "story": "That day we became us. Every day since has had someone to hold dear."
+      "date": "2016-09-01",
+      "label": "First Meeting",
+      "icon": "💧",
+      "story": "We reached for the same book in the library and looked up at the same time. From that day on, there was someone I could call any time."
     },
     {
-      "date": "2022-05-20",
-      "label": "Marriage",
-      "icon": "💑",
-      "story": "We walked out of the registry with our little red book, the sun just right. From then on we were officially \"us\" in the eyes of the law."
+      "date": "2017-06-18",
+      "label": "Became Best Friends",
+      "icon": "🌊",
+      "story": "One talk that ran from dusk to dawn, and we decided to write each other into the rest of our lives."
     },
     {
-      "date": "2022-10-01",
-      "label": "Wedding",
-      "icon": "💍",
-      "story": "In front of family and friends, we said our vows."
+      "date": "2018-07-21",
+      "label": "First Sea Trip",
+      "icon": "🏖️",
+      "story": "Our first trip to the sea. The waves erased our footprints and brought them back again, as if to say: there is plenty of time."
     },
     {
-      "date": "2023-01-15",
-      "label": "Honeymoon",
-      "icon": "✈️",
-      "story": "Our first big trip together, full of memories."
+      "date": "2021-06-30",
+      "label": "Graduation, Not Goodbye",
+      "icon": "🎓",
+      "story": "We hugged at the station and went separate ways, promising to meet at least once a year. We never missed one."
+    },
+    {
+      "date": "2024-09-01",
+      "label": "Ten-Year Promise",
+      "icon": "🐚",
+      "story": "Ten years of friendship. We buried a bottle of wishes in the sand and agreed to dig it up in another ten."
     }
   ],
   "quotes": [
-    "From first sight to forever",
-    "May we look back on the years with love, and grow old side by side",
-    "You are the one I've been waiting for",
-    "Meeting you felt like coming home",
-    "One heart, one life, together",
-    "Ten years like one day, one day better than ten years",
-    "You are my daily bread and my starry sky",
-    "Hold your hand and grow old with you",
-    "Life is long; with you it has a destination",
-    "From first flutter to lasting peace",
-    "Two people, three meals, four seasons—year after year",
-    "In ordinary days, you are the gentlest surprise"
+    "A bosom friend afar brings a distant land near",
+    "A friendship like water — plain, clear, and endless",
+    "True friends are near, however far the miles",
+    "Mountain and river weigh less than meeting a kindred soul",
+    "The deepest pool is shallow next to a friend's farewell gift",
+    "Like sounds answer like sounds, like breaths seek like breaths",
+    "May we grow older together as long friends",
+    "One true friend in a lifetime is enough",
+    "With friends, keep your word",
+    "The river does not race; it simply keeps flowing",
+    "Busy on our own, still holding each other in mind",
+    "High mountains, long rivers — we will meet again"
   ],
   "music": {
     "enabled": false,
@@ -54,34 +60,34 @@
     "smartShuffleWindow": 3,
     "tracks": []
   },
-  "secretMessage": "Thank you for finding me. Here's to the rest of our story. ♥",
+  "secretMessage": "Thank you for being here. May our friendship be like the sea: deep without saying much, lasting without drifting apart. 🌊",
   "photos": [
     {
-      "url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=400&fit=crop",
-      "caption": "Wedding"
+      "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "caption": "By the Sea"
     },
     {
-      "url": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=400&fit=crop",
-      "caption": "Together"
+      "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=400&fit=crop",
+      "caption": "Waves"
     },
     {
-      "url": "https://images.unsplash.com/photo-1529634002551-f0d0d940c0e5?w=400&h=400&fit=crop",
-      "caption": "Vows"
+      "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "caption": "Side by Side"
     },
     {
-      "url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=400&fit=crop",
-      "caption": "Hand in Hand"
+      "url": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&h=400&fit=crop",
+      "caption": "On the Road"
     },
     {
-      "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0e9?w=400&h=400&fit=crop",
-      "caption": "Happiness"
+      "url": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=400&fit=crop",
+      "caption": "Still Water"
     }
   ],
   "googleAnalyticsId": "",
-  "siteUrl": "https://love.example.com",
-  "siteName": "Love Page",
+  "siteUrl": "https://friend.example.com",
+  "siteName": "Friend Page",
   "siteLocale": "en-US",
-  "seoDescription": "John & Jane's love page · Together since 2020, married in 2022. From first sight to forever. Our story, milestones, and countdowns.",
+  "seoDescription": "Cheng & Xi's friend page · Met in 2016, best friends since 2017. A bosom friend afar brings a distant land near. Our time together, milestones, and countdowns.",
   "siteImage": "/og.png",
   "siteLogo": "/favicon.svg",
   "iosStartupImages": [
@@ -94,92 +100,143 @@
       "media": "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)"
     }
   ],
-  "shareTemplates": ["classic", "minimal", "romantic"],
+  "shareTemplates": [
+    "classic",
+    "minimal",
+    "wave"
+  ],
   "statsMode": "hybrid",
   "stats": [
     {
-      "label": "Trips Together",
-      "value": 12,
-      "icon": "✈️"
+      "label": "Seas We've Seen",
+      "value": 6,
+      "icon": "🌊"
     },
     {
       "label": "Shared Hobbies",
-      "value": 8,
-      "icon": "🎯"
+      "value": 9,
+      "icon": "🎧"
     },
     {
       "label": "Anniversaries",
-      "value": 2,
-      "icon": "💕"
+      "value": 3,
+      "icon": "💙"
     }
   ],
   "wishes": [
     {
-      "text": "See the Northern Lights in Iceland together",
+      "text": "See the Northern Lights together",
       "done": false
     },
     {
-      "text": "Take a couple photo every year",
+      "text": "Visit the sea at least once a year",
       "done": true
     },
     {
-      "text": "Learn a new skill together",
+      "text": "Open a tiny bookshop together",
       "done": false
     }
   ],
   "timers": [
     {
-      "label": "Together Since",
-      "icon": "💕",
-      "date": "2020-01-01"
+      "label": "Time Known",
+      "icon": "💧",
+      "date": "2016-09-01"
     },
     {
-      "label": "Married Since",
-      "icon": "💍",
-      "date": "2022-05-20"
+      "label": "Time as Buddies",
+      "icon": "🌊",
+      "date": "2017-06-18"
+    }
+  ],
+  "letters": [
+    {
+      "title": "The First Letter",
+      "date": "2016-10-09",
+      "from": "Xi",
+      "to": "Cheng",
+      "summary": "That day in the library, you saved me the seat by the window.",
+      "text": "That day in the library, you saved me the seat by the window.\nSunlight fell on the pages, and I suddenly felt that having someone wait for you is such a quiet thing.\n\nLater we walked many places and saw the sea many times, yet I still think of that afternoon.\nBack then neither of us was good with words, but we wrote each other into the rest of our lives.\n\nThank you for always being here.",
+      "images": [
+        {
+          "src": "/letters/sample-letter-1.png",
+          "alt": "Handwritten letter, page one"
+        },
+        {
+          "src": "/letters/sample-letter-2.png",
+          "alt": "Handwritten letter, page two"
+        }
+      ],
+      "audio": {
+        "src": "/letters/sample-reading.mp3",
+        "title": "Sample reading · replace with your recording"
+      }
+    },
+    {
+      "title": "A Postcard from the Sea",
+      "date": "2018-07-24",
+      "from": "Cheng",
+      "to": "Xi",
+      "summary": "The waves were big and the wind rattled the paper.",
+      "text": "The waves were big and the wind rattled the paper.\nI sat on the breakwater and thought of how you said you wanted to hear the sea. So I recorded a bit of it and sent it with this postcard.\n\nCome see it with me next time.",
+      "images": [
+        {
+          "src": "/letters/sample-postcard.png",
+          "alt": "Postcard from the seaside"
+        }
+      ]
     }
   ],
   "includeDefaultAnniversaries": false,
   "anniversaries": [
     {
-      "label": "Dating Anniversary",
-      "icon": "💕",
-      "date": "2020-01-01",
+      "label": "Friendship Anniversary",
+      "icon": "💧",
+      "date": "2016-09-01",
       "easterEggTemplates": {
-        "soon": "💗 {gap} days until our {displayLabel}. Can't wait for more moments together~",
-        "today": "💗 Today is our {displayLabel}. Thanks for being here. Love you as always!",
-        "celebrate": "Happy {displayLabel}! May our love stay as sweet as day one~"
+        "soon": "💧 {gap} days until our {displayLabel}. The waves already arrived~",
+        "today": "💧 Today is our {displayLabel}. Thanks for still being here.",
+        "celebrate": "Happy {displayLabel}! May we always be able to call each other out."
       }
     },
     {
-      "label": "Wedding Anniversary",
-      "icon": "💍",
-      "date": "2022-05-20",
+      "label": "Best Friends Anniversary",
+      "icon": "🌊",
+      "date": "2017-06-18",
       "easterEggTemplates": {
-        "soon": "💍 {gap} days until our {displayLabel}. Looking forward to the next one~",
-        "today": "💍 Today is our {displayLabel}. Grateful to walk this path with you!",
-        "celebrate": "Happy {displayLabel}! Here's to holding hands for life."
+        "soon": "🌊 {gap} days until our {displayLabel}. Let's make this year a good story too~",
+        "today": "🌊 Today is our {displayLabel}. Grateful to walk this road with you!",
+        "celebrate": "Happy {displayLabel}! May we shine apart and stay present for each other."
       }
     },
     {
-      "label": "Honeymoon Anniversary",
-      "icon": "✈️",
-      "date": "2023-01-15",
+      "label": "Sea Trip Anniversary",
+      "icon": "🏖️",
+      "date": "2018-07-21",
       "easterEggTemplates": {
-        "soon": "✈️ {gap} days until our {displayLabel}. Ready for the next adventure~",
-        "today": "✈️ Today is our {displayLabel}. Celebrating our first journey together!",
-        "celebrate": "Happy {displayLabel}. May we always be on the road together."
+        "soon": "🏖️ {gap} days until our {displayLabel}. Where do we listen to waves this year?",
+        "today": "🏖️ Today is our {displayLabel}. Celebrating our first journey together!",
+        "celebrate": "Happy {displayLabel}. May we always be ready to set off."
       }
     }
   ],
   "anniversaryCountdownThreshold": 10,
   "anniversarySortOrder": "asc",
   "loadingLabel": "Getting things ready for you...",
-  "sectionOrder": ["todaySummary", "stats", "timers", "timeline", "anniversary", "wishes"],
+  "sectionOrder": [
+    "todaySummary",
+    "stats",
+    "timers",
+    "timeline",
+    "letters",
+    "anniversary",
+    "wishes"
+  ],
   "sections": {
     "todaySummary": true,
     "stats": true,
     "timeline": true,
+    "letters": true,
     "timers": true,
     "anniversary": true,
     "wishes": true,
@@ -191,13 +248,13 @@
     "noIndex": true
   },
   "defaultTheme": "dark",
-  "welcomeMessage": "Welcome to our page ♥",
+  "welcomeMessage": "Welcome to our page 💙",
   "enableWelcomeMessage": true,
   "passwordConfig": {
     "enabled": false,
     "password": "",
-    "hint": "Enter access password",
-    "successMessage": "Welcome to our space ❤️",
+    "hint": "Enter our secret passphrase",
+    "successMessage": "Welcome back to our space 💙",
     "errorMessage": "That doesn't look right. Try again?",
     "bruteForceProtection": {
       "enabled": true,

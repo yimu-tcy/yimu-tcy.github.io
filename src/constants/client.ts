@@ -1,8 +1,8 @@
 export const STORE_SCHEMA_VERSION = 1;
 
 export const STORAGE_ROOT_KEYS = {
-  local: 'love-page-local-store',
-  session: 'love-page-session-store',
+  local: 'friend-page-local-store',
+  session: 'friend-page-session-store',
 } as const;
 
 export const STORAGE_KEYS = {

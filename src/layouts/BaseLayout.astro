@@ -18,20 +18,20 @@ interface Props {
 const { title, config, locale = 'zh-CN', messages, alternateLocales = [] } = Astro.props;
 
 const motto = resolveMotto(config);
-const siteUrl = config.siteUrl || 'https://love.example.com';
+const siteUrl = config.siteUrl || 'https://friend.example.com';
 const canonicalUrl = Astro.url.pathname === '/' ? siteUrl : `${siteUrl}${Astro.url.pathname}`;
 
 // SEO with i18n support
-const seoKeywordsTemplate = messages?.seo?.keywordsTemplate || '情侣纪念日,结婚纪念日,恋爱时光,婚姻时光,{boy},{girl},{motto}';
+const seoKeywordsTemplate = messages?.seo?.keywordsTemplate || '友情纪念日,好友纪念,相识时光,结伴时光,{nameA},{nameB},{motto}';
 const keywords = seoKeywordsTemplate
-  .replace('{boy}', config.boy)
-  .replace('{girl}', config.girl)
+  .replace('{nameA}', config.nameA)
+  .replace('{nameB}', config.nameB)
   .replace('{motto}', motto);
 
-const seoDescriptionTemplate = messages?.seo?.descriptionTemplate || '{boy} 与 {girl} 的专属爱页面 · {motto}';
+const seoDescriptionTemplate = messages?.seo?.descriptionTemplate || '{nameA} 与 {nameB} 的专属友情页 · {motto}';
 const description = config.seoDescription || seoDescriptionTemplate
-  .replace('{boy}', config.boy)
-  .replace('{girl}', config.girl)
+  .replace('{nameA}', config.nameA)
+  .replace('{nameB}', config.nameB)
   .replace('{motto}', motto);
 
 const siteImage = resolveSiteImage(config);
@@ -56,7 +56,7 @@ const jsonLd = {
   inLanguage: locale,
   mainEntity: {
     '@type': 'Person',
-    name: `${config.boy} & ${config.girl}`,
+    name: `${config.nameA} & ${config.nameB}`,
     description: motto,
   },
 };
@@ -76,16 +76,16 @@ const buildTime = new Date().toISOString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content={`${config.boy} & ${config.girl}`} />
+    <meta name="author" content={`${config.nameA} & ${config.nameB}`} />
     <meta name="build-time" content={buildTime} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#0a0a1a" />
+    <meta name="theme-color" content="#05101f" />
     <meta name="application-name" content={siteName} />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content={siteName} />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="msapplication-TileColor" content="#0a0a1a" />
+    <meta name="msapplication-TileColor" content="#05101f" />
     <meta name="msapplication-TileImage" content={siteLogo} />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
@@ -224,7 +224,7 @@ const buildTime = new Date().toISOString();
         }
 
         function installStore() {
-          if (window.__LOVE_STORE__) return window.__LOVE_STORE__;
+          if (window.__FRIEND_STORE__) return window.__FRIEND_STORE__;
 
           let localStorageRef = null;
           let sessionStorageRef = null;
@@ -238,7 +238,7 @@ const buildTime = new Date().toISOString();
           const local = createChannel(localStorageRef, localRootKey);
           const session = createChannel(sessionStorageRef, sessionRootKey);
 
-          window.__LOVE_STORE__ = {
+          window.__FRIEND_STORE__ = {
             schemaVersion: storeSchemaVersion,
             localRootKey,
             sessionRootKey,
@@ -262,7 +262,7 @@ const buildTime = new Date().toISOString();
             },
           };
 
-          return window.__LOVE_STORE__;
+          return window.__FRIEND_STORE__;
         }
 
         const store = installStore();
@@ -292,7 +292,7 @@ const buildTime = new Date().toISOString();
           document.documentElement.dataset.theme = theme;
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) {
-            meta.setAttribute('content', theme === 'light' ? '#fffbfc' : '#0a0a1a');
+            meta.setAttribute('content', theme === 'light' ? '#f3fbff' : '#05101f');
           }
         }
 

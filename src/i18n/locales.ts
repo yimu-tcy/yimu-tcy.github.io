@@ -1,5 +1,5 @@
 /**
- * Love Page — Locale Definitions
+ * Friend Page — Locale Definitions
  *
  * 说明：
  * - LOCALE_CODES: 标准 locale 标识符

@@ -1,6 +1,9 @@
 import type {
   AnniversaryMark,
   Config,
+  Letter,
+  LetterAudio,
+  LetterImage,
   MusicConfig,
   MusicPlayMode,
   MusicStartPolicy,
@@ -31,6 +34,87 @@ export function resolveQuotes(config: Pick<Config, 'motto' | 'quotes'>): string[
   if (normalizedQuotes.length > 0) return Array.from(new Set(normalizedQuotes));
   const motto = config.motto?.trim();
   return motto ? [motto] : [];
+}
+
+function trimOptional(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function normalizeLetterImages(value: unknown): LetterImage[] {
+  if (!Array.isArray(value)) return [];
+
+  const seen = new Set<string>();
+  const images: LetterImage[] = [];
+
+  for (const item of value) {
+    if (!item || typeof item !== 'object') continue;
+    const record = item as Record<string, unknown>;
+    const src = trimOptional(record.src);
+    if (!src || seen.has(src)) continue;
+    seen.add(src);
+
+    const alt = trimOptional(record.alt);
+    images.push(alt ? { src, alt } : { src });
+  }
+
+  return images;
+}
+
+function normalizeLetterAudio(value: unknown): LetterAudio | undefined {
+  if (!value || typeof value !== 'object') return undefined;
+  const record = value as Record<string, unknown>;
+  const src = trimOptional(record.src);
+  if (!src) return undefined;
+
+  const title = trimOptional(record.title);
+  return title ? { src, title } : { src };
+}
+
+/**
+ * 归一化信件列表：过滤掉没有标题或没有任何内容的条目，图片按 src 去重，
+ * 相同「标题 + 日期」只保留第一封。
+ */
+export function resolveLetters(config: Pick<Config, 'letters'>): Letter[] {
+  const raw = Array.isArray(config.letters) ? config.letters : [];
+  const seen = new Set<string>();
+  const letters: Letter[] = [];
+
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const record = item as unknown as Record<string, unknown>;
+    const title = trimOptional(record.title);
+    if (!title) continue;
+
+    const text = trimOptional(record.text);
+    const images = normalizeLetterImages(record.images);
+    const audio = normalizeLetterAudio(record.audio);
+    if (!text && images.length === 0 && !audio) continue;
+
+    const date = trimOptional(record.date);
+    const key = `${title}|${date}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const letter: Letter = { title };
+    if (date) letter.date = date;
+
+    const from = trimOptional(record.from);
+    if (from) letter.from = from;
+
+    const to = trimOptional(record.to);
+    if (to) letter.to = to;
+
+    const summary = trimOptional(record.summary);
+    if (summary) letter.summary = summary;
+
+    if (text) letter.text = text;
+    if (images.length > 0) letter.images = images;
+    if (audio) letter.audio = audio;
+
+    letters.push(letter);
+  }
+
+  return letters;
 }
 
 function resolvePlayMode(value: unknown): MusicPlayMode {
@@ -74,8 +158,8 @@ function resolveTracks(tracks: unknown): MusicTrack[] {
 
     if (Array.isArray(item.tags)) {
       const tags = item.tags
-        .filter((tag): tag is string => typeof tag === 'string')
-        .map((tag) => tag.trim())
+        .filter((tag: unknown): tag is string => typeof tag === 'string')
+        .map((tag: string) => tag.trim())
         .filter(Boolean);
       if (tags.length > 0) track.tags = Array.from(new Set(tags));
     }
@@ -105,22 +189,22 @@ export function resolveMusic(config: Pick<Config, 'music'>): MusicConfig {
   };
 }
 
-function defaultAnniversaries(config: Pick<Config, 'loveDate' | 'marriageDate'>): AnniversaryMark[] {
+function defaultAnniversaries(config: Pick<Config, 'meetDate' | 'friendDate'>): AnniversaryMark[] {
   return [
-    { label: '相恋纪念日', icon: '💕', date: config.loveDate },
-    { label: '结婚纪念日', icon: '💍', date: config.marriageDate },
+    { label: '相识纪念日', icon: '💧', date: config.meetDate },
+    { label: '结伴纪念日', icon: '🌊', date: config.friendDate },
   ];
 }
 
-function defaultTimers(config: Pick<Config, 'loveDate' | 'marriageDate'>): TimeMark[] {
+function defaultTimers(config: Pick<Config, 'meetDate' | 'friendDate'>): TimeMark[] {
   return [
-    { label: '相恋时光', icon: '💕', date: config.loveDate },
-    { label: '婚姻时光', icon: '💍', date: config.marriageDate },
+    { label: '相识时光', icon: '💧', date: config.meetDate },
+    { label: '结伴时光', icon: '🌊', date: config.friendDate },
   ];
 }
 
 export function resolveTimers(
-  config: Pick<Config, 'loveDate' | 'marriageDate' | 'timers'>,
+  config: Pick<Config, 'meetDate' | 'friendDate' | 'timers'>,
 ): TimeMark[] {
   if (!config.timers?.length) {
     return uniqueMarks(defaultTimers(config));
@@ -130,7 +214,7 @@ export function resolveTimers(
 }
 
 export function resolveAnniversaries(
-  config: Pick<Config, 'loveDate' | 'marriageDate' | 'anniversaries' | 'includeDefaultAnniversaries'>,
+  config: Pick<Config, 'meetDate' | 'friendDate' | 'anniversaries' | 'includeDefaultAnniversaries'>,
 ): AnniversaryMark[] {
   const shouldIncludeDefaults = config.includeDefaultAnniversaries ?? !(config.anniversaries?.length);
   const base = shouldIncludeDefaults ? defaultAnniversaries(config) : [];
@@ -193,6 +277,7 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   'stats',
   'timers',
   'timeline',
+  'letters',
   'anniversary',
   'wishes',
 ];

@@ -35,11 +35,11 @@ const sectionState: StatsSectionState = {
 };
 
 const statsLabels = {
-  loveDays: messages?.stats?.loveDays || '相恋天数',
-  marriageDays: messages?.stats?.marriageDays || '婚姻天数',
+  meetDays: messages?.stats?.meetDays || '相识天数',
+  friendDays: messages?.stats?.friendDays || '结伴天数',
   milestoneCount: messages?.stats?.milestoneCount || '里程碑节点',
   photoCount: messages?.stats?.photoCount || '照片回忆',
-  wishCompletion: messages?.stats?.wishCompletion || '愿望完成率',
+  wishCompletion: messages?.stats?.wishCompletion || '心愿完成率',
   visitCount: messages?.stats?.visitCount || '本机访问次数',
   deviceOnly: messages?.stats?.deviceOnly || '仅本设备',
   firstVisit: messages?.stats?.firstVisit || '首次访问',
@@ -55,8 +55,8 @@ function wholeDaysSince(dateStr: string, now = new Date()): number {
 }
 
 function shouldShowStat(statKey: string, sections: StatsSectionState): boolean {
-  // 计时器已经展示了相恋/婚姻时长，打开计时器时不再重复
-    if ((statKey === 'loveDays' || statKey === 'marriageDays') && sections.timers) return false;
+  // 计时器已经展示了相识/结伴时长，打开计时器时不再重复
+    if ((statKey === 'meetDays' || statKey === 'friendDays') && sections.timers) return false;
     if (statKey === 'visitCount' && !sections.visitCount) return false;
   if (statKey === 'milestoneCount' && !sections.timeline) return false;
   if (statKey === 'photoCount' && !sections.photoWall) return false;
@@ -75,8 +75,8 @@ function buildAutoStats(
   const wishRate = wishes.length ? `${Math.round((completedWishes / wishes.length) * 100)}%` : '0%';
 
   const rawStats: DashboardStat[] = [
-    { key: 'loveDays', label: statsLabels.loveDays, value: wholeDaysSince(config.loveDate, now), icon: '💕' },
-    { key: 'marriageDays', label: statsLabels.marriageDays, value: wholeDaysSince(config.marriageDate, now), icon: '💍' },
+    { key: 'meetDays', label: statsLabels.meetDays, value: wholeDaysSince(config.meetDate, now), icon: '💙' },
+    { key: 'friendDays', label: statsLabels.friendDays, value: wholeDaysSince(config.friendDate, now), icon: '🌊' },
     { key: 'milestoneCount', label: statsLabels.milestoneCount, value: config.milestones.length, icon: '🗓️' },
     { key: 'photoCount', label: statsLabels.photoCount, value: config.photos.length, icon: '📷' },
     { key: 'wishCompletion', label: statsLabels.wishCompletion, value: wishRate, icon: '✅' },
@@ -145,8 +145,8 @@ if (!initialStats.length) {
 const statsPayload = {
   statsMode,
   sectionState,
-  loveDate: config.loveDate,
-  marriageDate: config.marriageDate,
+  meetDate: config.meetDate,
+  friendDate: config.friendDate,
   milestonesCount: config.milestones.length,
   photosCount: config.photos.length,
   wishes: config.wishes || [],
@@ -180,8 +180,8 @@ const statsPayload = {
     return readJsonPayload('stats-script-payload', {
       statsMode: 'hybrid',
       sectionState: {} as Record<string, boolean>,
-      loveDate: '',
-      marriageDate: '',
+      meetDate: '',
+      friendDate: '',
       milestonesCount: 0,
       photosCount: 0,
       wishes: [],
@@ -207,8 +207,8 @@ const statsPayload = {
   }
 
   function shouldShowStat(statKey, sections) {
-    // 计时器已经展示了相恋/婚姻时长，打开计时器时不再重复
-    if ((statKey === 'loveDays' || statKey === 'marriageDays') && sections.timers) return false;
+    // 计时器已经展示了相识/结伴时长，打开计时器时不再重复
+    if ((statKey === 'meetDays' || statKey === 'friendDays') && sections.timers) return false;
     if (statKey === 'visitCount' && !sections.visitCount) return false;
     if (statKey === 'milestoneCount' && !sections.timeline) return false;
     if (statKey === 'photoCount' && !sections.photoWall) return false;
@@ -222,11 +222,11 @@ const statsPayload = {
     const wishRate = wishes.length ? `${Math.round((completedCount / wishes.length) * 100)}%` : '0%';
     const ui = payload.uiLabels || {};
     const rawStats = [
-      { key: 'loveDays', label: ui.loveDays || '相恋天数', value: toWholeDays(payload.loveDate), icon: '💕' },
-      { key: 'marriageDays', label: ui.marriageDays || '婚姻天数', value: toWholeDays(payload.marriageDate), icon: '💍' },
+      { key: 'meetDays', label: ui.meetDays || '相识天数', value: toWholeDays(payload.meetDate), icon: '💙' },
+      { key: 'friendDays', label: ui.friendDays || '结伴天数', value: toWholeDays(payload.friendDate), icon: '🌊' },
       { key: 'milestoneCount', label: ui.milestoneCount || '里程碑节点', value: payload.milestonesCount, icon: '🗓️' },
       { key: 'photoCount', label: ui.photoCount || '照片回忆', value: payload.photosCount, icon: '📷' },
-      { key: 'wishCompletion', label: ui.wishCompletion || '愿望完成率', value: wishRate, icon: '✅' },
+      { key: 'wishCompletion', label: ui.wishCompletion || '心愿完成率', value: wishRate, icon: '✅' },
       { key: 'visitCount', label: ui.visitCount || '本机访问次数', value: visitCount, icon: '🏠', note: visitNote },
     ];
     return rawStats.filter((stat) => shouldShowStat(stat.key, payload.sectionState));
@@ -297,7 +297,7 @@ const statsPayload = {
   }
 
   (function initStatsDashboard() {
-    const store = window.__LOVE_STORE__;
+    const store = window.__FRIEND_STORE__;
     const payload = readStatsPayload();
     const manualStats = mapManualStats(payload.manualStats);
     const ui = payload.uiLabels || {};

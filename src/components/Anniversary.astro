@@ -65,7 +65,7 @@ const anniversaryPayload = {
           </svg>
           <span class="sr-only">{ui.generateCard.replace('{label}', '')}</span>
         </button>
-        <div class="text-pink-300/70 text-xs sm:text-sm mb-2 tracking-wide">{a.icon} {a.label}</div>
+        <div class="text-sky-300/70 text-xs sm:text-sm mb-2 tracking-wide">{a.icon} {a.label}</div>
         <p class="anniversary-text text-sm sm:text-base font-medium min-h-[2.5em] flex items-center justify-center" id={`anniversaryText-${i}`}></p>
         <div class="anniversary-since text-white/50 text-xs mt-2 tabular-nums">{ui.startedFrom.replace('{date}', a.date)}</div>
       </div>
@@ -163,8 +163,8 @@ const anniversaryPayload = {
   }
 
   function spawnBurst(container, timers) {
-    var emojis = ['\u{1F389}', '\u2728', '\u{1F495}', '\u{1F31F}', '\u2764\uFE0F', '\u{1F490}', '\u{1F942}', '\u{1F38A}'];
-    var colors = ['#ff6b9d', '#ffd700', '#ff8fab', '#ffe066', '#fff', '#ff4d7d'];
+    var emojis = ['\u{1F389}', '\u2728', '\u{1F4A7}', '\u{1F30A}', '\u{1FAE7}', '\u{1F41A}', '\u{1F499}', '\u{1F38A}'];
+    var colors = ['#4aa8ff', '#9be8ff', '#8fd3ff', '#c9f6ff', '#fff', '#1f6feb'];
     for (var i = 0; i < 18; i++) {
       (function(idx) {
         timers.push(setTimeout(function() {
@@ -194,8 +194,8 @@ const anniversaryPayload = {
   }
 
   function spawnRain(container) {
-    var emojis = ['\u{1F389}', '\u2728', '\u{1F495}', '\u{1F31F}', '\u2764\uFE0F', '\u{1F490}', '\u{1F942}'];
-    var colors = ['#ff6b9d', '#ffd700', '#ff8fab', '#ffe066', '#fff', '#ff4d7d'];
+    var emojis = ['\u{1F389}', '\u2728', '\u{1F4A7}', '\u{1F30A}', '\u{1FAE7}', '\u{1F41A}', '\u{1F499}'];
+    var colors = ['#4aa8ff', '#9be8ff', '#8fd3ff', '#c9f6ff', '#fff', '#1f6feb'];
     var count = 2 + Math.floor(Math.random() * 2);
     for (var i = 0; i < count; i++) {
       var el = document.createElement('div');

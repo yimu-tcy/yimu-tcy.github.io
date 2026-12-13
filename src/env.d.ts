@@ -1,6 +1,6 @@
 /// <reference path="../.astro/types.d.ts" />
 
-interface LoveStoreApi {
+interface FriendStoreApi {
   schemaVersion: number;
   localRootKey: string;
   sessionRootKey: string;
@@ -13,5 +13,5 @@ interface LoveStoreApi {
 }
 
 interface Window {
-  __LOVE_STORE__?: LoveStoreApi;
+  __FRIEND_STORE__?: FriendStoreApi;
 }

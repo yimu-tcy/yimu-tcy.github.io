@@ -1,0 +1,21 @@
+<div id="floating-bubbles"></div>
+
+<script>
+  (function initFloatingBubbles() {
+    const container = document.getElementById('floating-bubbles');
+    if (!container) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-bubble';
+      const size = 5 + Math.random() * 18;
+      el.style.left = Math.random() * 100 + '%';
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.animationDelay = Math.random() * -24 + 's';
+      el.style.animationDuration = 18 + Math.random() * 14 + 's';
+      container.appendChild(el);
+    }
+  })();
+</script>

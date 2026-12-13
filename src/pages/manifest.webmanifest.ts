@@ -32,9 +32,9 @@ function buildIcons(logoSrc: string, imageSrc: string): ManifestIcon[] {
 export const prerender = true;
 
 export function GET(): Response {
-  const siteName = CONFIG.siteName?.trim() || `${CONFIG.boy} ♥ ${CONFIG.girl}`;
+  const siteName = CONFIG.siteName?.trim() || `${CONFIG.nameA} 〰 ${CONFIG.nameB}`;
   const shortName = siteName.length > 12 ? siteName.slice(0, 12) : siteName;
-  const description = CONFIG.seoDescription || `${CONFIG.boy} 与 ${CONFIG.girl} 的专属爱页面`;
+  const description = CONFIG.seoDescription || `${CONFIG.nameA} 与 ${CONFIG.nameB} 的专属友情页`;
   const logoSrc = resolveSiteLogo(CONFIG);
   const imageSrc = resolveSiteImage(CONFIG);
 
@@ -48,8 +48,8 @@ export function GET(): Response {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    theme_color: '#0a0a1a',
-    background_color: '#0a0a1a',
+    theme_color: '#05101f',
+    background_color: '#05101f',
     icons: buildIcons(logoSrc, imageSrc),
     prefer_related_applications: false,
   };

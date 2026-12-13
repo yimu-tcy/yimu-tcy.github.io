@@ -1,19 +1,20 @@
 {
-  "name": "love-page",
+  "name": "friend-page",
   "version": "1.0.0",
-  "description": "专属爱页面 — 基于 Astro 5 的情侣纪念日静态站点",
+  "description": "专属友情页 — 基于 Astro 5 的挚友纪念日静态站点，蓝色水主题",
   "type": "module",
   "author": "funnyzak",
   "license": "AGPL-3.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/funnyzak/love-page.git"
+    "url": "https://github.com/yimu-tcy/friend-page.git"
   },
   "keywords": [
     "astro",
+    "friendship",
     "anniversary",
-    "love",
-    "couple",
+    "friend",
+    "ocean",
     "static-site"
   ],
   "scripts": {

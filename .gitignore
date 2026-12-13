@@ -151,3 +151,12 @@ config.test.*.json
 .agents/
 docs/plans/
 .claude/launch.json
+
+# 本地私密配置：部署时通过 GitHub Actions Secret 注入
+config.local.json
+
+# 原始素材（未压缩的录音 / 原图），只把处理后的文件放进 public/letters
+assets-src/
+
+# 编辑器本地设置
+.vscode/

@@ -7,6 +7,9 @@
 /music/*
   Cache-Control: public, max-age=604800, must-revalidate
 
+/letters/*
+  Cache-Control: public, max-age=604800, must-revalidate
+
 /og.png
   Cache-Control: public, max-age=604800, must-revalidate
 

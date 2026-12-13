@@ -1,0 +1,414 @@
+---
+import { resolveLetters, type Config } from '../config';
+import type { LocaleMessages } from '../i18n/utils';
+import { DEFAULT_MESSAGES } from '../i18n/utils';
+
+interface Props {
+  config: Config;
+  messages?: LocaleMessages;
+}
+
+const { config, messages } = Astro.props;
+const letters = resolveLetters(config);
+if (!letters.length) return null;
+
+const defaults = DEFAULT_MESSAGES.letters;
+const ui = {
+  open: messages?.letters?.open || defaults.open,
+  close: messages?.letters?.close || defaults.close,
+  to: messages?.letters?.to || defaults.to,
+  imageCount: messages?.letters?.imageCount || defaults.imageCount,
+  audio: messages?.letters?.audio || defaults.audio,
+  play: messages?.letters?.play || defaults.play,
+  pause: messages?.letters?.pause || defaults.pause,
+  prevImage: messages?.letters?.prevImage || defaults.prevImage,
+  nextImage: messages?.letters?.nextImage || defaults.nextImage,
+  imageFallback: messages?.letters?.imageFallback || defaults.imageFallback,
+};
+
+const cards = letters.map((letter) => {
+  const images = letter.images ?? [];
+  const excerpt = letter.summary || (letter.text ? `${letter.text.replace(/\s+/g, ' ').slice(0, 46)}…` : '');
+  return {
+    title: letter.title,
+    date: letter.date ? letter.date.replace(/-/g, '.') : '',
+    byline: [letter.from, letter.to ? `${ui.to} ${letter.to}` : ''].filter(Boolean).join(' '),
+    excerpt,
+    imageCount: images.length ? ui.imageCount.replace('{count}', String(images.length)) : '',
+    hasAudio: Boolean(letter.audio?.src),
+  };
+});
+---
+
+<section class="letters-section w-full max-w-xl sm:max-w-2xl lg:max-w-3xl px-2 reveal" id="lettersSection">
+  <div class="letters-grid">
+    {cards.map((card, index) => (
+      <button
+        class="letter-card glass"
+        type="button"
+        data-letter-index={index}
+        aria-label={`${ui.open}：${card.title}`}
+      >
+        <span class="letter-card-seal" aria-hidden="true">✉</span>
+        <span class="letter-card-body">
+          {(card.date || card.byline) && (
+            <span class="letter-card-meta">
+              {card.date && <span class="letter-card-date">{card.date}</span>}
+              {card.byline && <span>{card.byline}</span>}
+            </span>
+          )}
+          <span class="letter-card-title">{card.title}</span>
+          {card.excerpt && <span class="letter-card-excerpt">{card.excerpt}</span>}
+          {(card.imageCount || card.hasAudio) && (
+            <span class="letter-card-badges">
+              {card.imageCount && <span class="letter-badge">🖼 {card.imageCount}</span>}
+              {card.hasAudio && <span class="letter-badge">🎧 {ui.audio}</span>}
+            </span>
+          )}
+        </span>
+      </button>
+    ))}
+  </div>
+</section>
+
+<script id="letters-script-payload" type="application/json" set:html={JSON.stringify({ letters, ui })}></script>
+<script>
+  import { readJsonPayload } from '../utils';
+
+  (function initLetters() {
+    const payload = readJsonPayload('letters-script-payload', {
+      letters: [] as Array<Record<string, unknown>>,
+      ui: {} as Record<string, string>,
+    });
+    const section = document.getElementById('lettersSection');
+    if (!section) return;
+
+    const letters = Array.isArray(payload.letters) ? payload.letters : [];
+    const ui = payload.ui || {};
+    if (!letters.length) return;
+
+    const ICON_PLAY =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+    const ICON_PAUSE =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    const ICON_PREV =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+    const ICON_NEXT =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+    const ICON_CLOSE =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+    let closeActiveReader: ((immediate?: boolean) => void) | null = null;
+
+    function createEl(tag: string, className?: string, text?: string): HTMLElement {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function formatTime(seconds: number): string {
+      const total = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+      const minutes = Math.floor(total / 60);
+      const rest = total % 60;
+      return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
+    }
+
+    function buildGallery(letter: Record<string, unknown>, images: Array<{ src: string; alt?: string }>) {
+      const gallery = createEl('div', 'letter-gallery');
+      const frame = createEl('div', 'letter-photo-frame');
+      const mainImage = document.createElement('img');
+      mainImage.loading = 'lazy';
+      mainImage.decoding = 'async';
+      frame.appendChild(mainImage);
+
+      let current = 0;
+      let prevButton: HTMLButtonElement | null = null;
+      let nextButton: HTMLButtonElement | null = null;
+
+      if (images.length > 1) {
+        prevButton = createEl('button', 'letter-photo-nav prev') as HTMLButtonElement;
+        prevButton.type = 'button';
+        prevButton.innerHTML = ICON_PREV;
+        prevButton.setAttribute('aria-label', ui.prevImage || '');
+        nextButton = createEl('button', 'letter-photo-nav next') as HTMLButtonElement;
+        nextButton.type = 'button';
+        nextButton.innerHTML = ICON_NEXT;
+        nextButton.setAttribute('aria-label', ui.nextImage || '');
+        frame.append(prevButton, nextButton);
+      }
+
+      const thumbs = createEl('div', 'letter-thumbs');
+      const thumbButtons: HTMLButtonElement[] = [];
+
+      function show(index: number) {
+        current = (index + images.length) % images.length;
+        const image = images[current];
+        if (!image) return;
+        mainImage.src = image.src;
+        mainImage.alt = image.alt || String(letter.title || '') || ui.imageFallback || '';
+        thumbButtons.forEach((button, i) => button.classList.toggle('is-active', i === current));
+      }
+
+      if (images.length > 1) {
+        images.forEach((image, index) => {
+          const button = createEl('button', 'letter-thumb') as HTMLButtonElement;
+          button.type = 'button';
+          button.setAttribute('aria-label', `${index + 1} / ${images.length}`);
+          const thumbImage = document.createElement('img');
+          thumbImage.src = image.src;
+          thumbImage.alt = '';
+          thumbImage.loading = 'lazy';
+          thumbImage.decoding = 'async';
+          button.appendChild(thumbImage);
+          button.addEventListener('click', () => show(index));
+          thumbButtons.push(button);
+          thumbs.appendChild(button);
+        });
+      }
+
+      show(0);
+      prevButton?.addEventListener('click', () => show(current - 1));
+      nextButton?.addEventListener('click', () => show(current + 1));
+
+      gallery.appendChild(frame);
+      if (images.length > 1) gallery.appendChild(thumbs);
+
+      return {
+        node: gallery,
+        prev: () => show(current - 1),
+        next: () => show(current + 1),
+      };
+    }
+
+    function buildAudio(letter: Record<string, unknown>) {
+      const audioConfig = letter.audio as { src?: string; title?: string } | undefined;
+      if (!audioConfig?.src) return null;
+
+      const wrap = createEl('div', 'letter-audio');
+      const toggle = createEl('button', 'letter-audio-toggle') as HTMLButtonElement;
+      toggle.type = 'button';
+      toggle.innerHTML = ICON_PLAY;
+      toggle.setAttribute('aria-label', ui.play || '');
+
+      const meta = createEl('div', 'letter-audio-meta');
+      const title = createEl('div', 'letter-audio-title', audioConfig.title || ui.audio || '');
+      const track = createEl('div', 'letter-audio-track');
+      track.setAttribute('role', 'slider');
+      track.setAttribute('tabindex', '0');
+      track.setAttribute('aria-label', audioConfig.title || ui.audio || '');
+      track.setAttribute('aria-valuemin', '0');
+      track.setAttribute('aria-valuemax', '100');
+      track.setAttribute('aria-valuenow', '0');
+      const progress = createEl('div', 'letter-audio-progress');
+      track.appendChild(progress);
+
+      const time = createEl('div', 'letter-audio-time', '00:00');
+      meta.append(title, track);
+      wrap.append(toggle, meta, time);
+
+      const audio = new Audio(audioConfig.src);
+      audio.preload = 'metadata';
+
+      function setPlaying(playing: boolean) {
+        toggle.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+        toggle.setAttribute('aria-label', (playing ? ui.pause : ui.play) || '');
+        wrap.classList.toggle('is-playing', playing);
+      }
+
+      function refreshProgress() {
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        const ratio = duration ? Math.min(1, Math.max(0, audio.currentTime / duration)) : 0;
+        progress.style.width = `${ratio * 100}%`;
+        track.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+        time.textContent = duration
+          ? `${formatTime(audio.currentTime)} / ${formatTime(duration)}`
+          : formatTime(audio.currentTime);
+      }
+
+      toggle.addEventListener('click', () => {
+        if (!audio.paused) {
+          audio.pause();
+          return;
+        }
+        const bgMusic = document.getElementById('bgMusic');
+        if (bgMusic instanceof HTMLAudioElement) bgMusic.pause();
+        audio.play().catch(() => setPlaying(false));
+      });
+
+      audio.addEventListener('play', () => setPlaying(true));
+      audio.addEventListener('pause', () => setPlaying(false));
+      audio.addEventListener('ended', () => {
+        setPlaying(false);
+        audio.currentTime = 0;
+        refreshProgress();
+      });
+      audio.addEventListener('timeupdate', refreshProgress);
+      audio.addEventListener('loadedmetadata', refreshProgress);
+
+      track.addEventListener('click', (event) => {
+        const rect = track.getBoundingClientRect();
+        if (!rect.width || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      track.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const delta = event.key === 'ArrowRight' ? 5 : -5;
+        const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        audio.currentTime = Math.min(duration || Infinity, Math.max(0, audio.currentTime + delta));
+      });
+
+      return {
+        node: wrap,
+        stop: () => {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+        },
+      };
+    }
+
+    function openReader(index: number, trigger: HTMLElement | null) {
+      if (closeActiveReader) closeActiveReader(true);
+
+      const letter = letters[index];
+      if (!letter) return;
+
+      const images = (Array.isArray(letter.images) ? letter.images : [])
+        .filter((image: { src?: unknown }) => image && typeof image.src === 'string' && image.src);
+
+      const overlay = createEl('div', 'letter-reader');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', String(letter.title || ''));
+
+      const panel = createEl('div', 'letter-reader-panel');
+      if (!images.length) panel.classList.add('no-gallery');
+
+      const closeButton = createEl('button', 'letter-reader-close') as HTMLButtonElement;
+      closeButton.type = 'button';
+      closeButton.setAttribute('aria-label', ui.close || '');
+      closeButton.innerHTML = ICON_CLOSE;
+
+      const grid = createEl('div', 'letter-reader-grid');
+
+      const gallery = images.length ? buildGallery(letter, images) : null;
+      if (gallery) grid.appendChild(gallery.node);
+
+      const content = createEl('div', 'letter-content');
+      const head = createEl('div', 'letter-head');
+      if (letter.date) head.appendChild(createEl('div', 'letter-date', String(letter.date).replace(/-/g, '.')));
+      head.appendChild(createEl('h3', 'letter-title', String(letter.title || '')));
+      const byline = [letter.from, letter.to ? `${ui.to || ''} ${letter.to}` : ''].filter(Boolean).join(' ');
+      if (byline) head.appendChild(createEl('p', 'letter-byline', byline));
+      content.appendChild(head);
+
+      const audio = buildAudio(letter);
+      if (audio) content.appendChild(audio.node);
+
+      const text = typeof letter.text === 'string' ? letter.text.trim() : '';
+      if (text) {
+        const paper = createEl('div', 'letter-paper');
+        text.split(/\n{2,}/).forEach((paragraph: string) => {
+          const node = document.createElement('p');
+          node.textContent = paragraph.trim();
+          paper.appendChild(node);
+        });
+        content.appendChild(paper);
+      }
+
+      grid.appendChild(content);
+      panel.append(closeButton, grid);
+      overlay.appendChild(panel);
+
+      let closed = false;
+
+      function close(immediate = false) {
+        if (closed) return;
+        closed = true;
+        document.removeEventListener('keydown', onKeyDown);
+        document.body.classList.remove('letter-reader-open');
+        document.body.style.overflow = '';
+        audio?.stop();
+        closeActiveReader = null;
+
+        const finalize = () => {
+          overlay.remove();
+          if (trigger) trigger.focus();
+        };
+
+        if (immediate) {
+          finalize();
+          return;
+        }
+        overlay.classList.remove('show');
+        window.setTimeout(finalize, 300);
+      }
+
+      function onKeyDown(event: KeyboardEvent) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if (!gallery) return;
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          gallery.prev();
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          gallery.next();
+        }
+      }
+
+      closeButton.addEventListener('click', () => close());
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) close();
+      });
+
+      if (gallery) {
+        let touchX: number | null = null;
+        gallery.node.addEventListener(
+          'touchstart',
+          (event: TouchEvent) => {
+            touchX = event.touches[0]?.clientX ?? null;
+          },
+          { passive: true },
+        );
+        gallery.node.addEventListener(
+          'touchend',
+          (event: TouchEvent) => {
+            if (touchX === null) return;
+            const delta = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
+            touchX = null;
+            if (Math.abs(delta) < 48) return;
+            if (delta > 0) gallery.prev();
+            else gallery.next();
+          },
+          { passive: true },
+        );
+      }
+
+      document.body.classList.add('letter-reader-open');
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(overlay);
+      document.addEventListener('keydown', onKeyDown);
+      closeActiveReader = close;
+
+      requestAnimationFrame(() => {
+        overlay.classList.add('show');
+        closeButton.focus();
+      });
+    }
+
+    section.querySelectorAll<HTMLElement>('[data-letter-index]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const index = Number(card.dataset.letterIndex);
+        if (Number.isFinite(index)) openReader(index, card);
+      });
+    });
+  })();
+</script>

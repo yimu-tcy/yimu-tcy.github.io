@@ -9,12 +9,12 @@
 - 默认值：`src/config/defaults.ts`
 - 合并逻辑：`src/config/merge.ts`
 - 解析逻辑：`src/config/resolvers.ts`
-- 示例配置：`config.example.json`
+- 示例配置：`config.example.json` / `config.example.en-US.json`
 
 ## 配置加载顺序
 
 1. 读取 `DEFAULT_CONFIG` 作为基础配置。
-2. 读取环境变量 `VITE_LOVE_CONFIG_JSON`（JSON 字符串或 JSON 文件路径）。
+2. 读取环境变量 `VITE_FRIEND_CONFIG_JSON`（JSON 字符串或 JSON 文件路径）。
 3. 使用 `deepMerge` 将覆盖项合并到默认配置。
 4. 若 `passwordConfig.enabled=true` 且 `passwordConfig.password` 非空，构建阶段自动将密码转换为密文。
 
@@ -23,7 +23,7 @@
 - 对象：递归合并。
 - 数组：整段替换，不做拼接。
 - `null` / `undefined`：忽略，不覆盖默认值。
-- `VITE_LOVE_CONFIG_JSON` 解析失败：构建报错并中断。
+- `VITE_FRIEND_CONFIG_JSON` 解析失败：构建报错并中断。
 
 ## 顶层配置项
 
@@ -31,14 +31,14 @@
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `boy` | `string` | `Mr Li` | 页面中男方称呼。 |
-| `girl` | `string` | `Mrs Wang` | 页面中女方称呼。 |
-| `loveDate` | `string` | `2020-01-01` | 恋爱起始日期，格式建议 `YYYY-MM-DD`。 |
-| `marriageDate` | `string` | `2022-05-20` | 结婚日期，格式建议 `YYYY-MM-DD`。 |
+| `nameA` | `string` | `阿澄` | 页面中一方好友的称呼。 |
+| `nameB` | `string` | `小汐` | 页面中另一方好友的称呼。 |
+| `meetDate` | `string` | `2016-09-01` | 相识日期，格式建议 `YYYY-MM-DD`。用于「相识时光」与纪念卡底部数据。 |
+| `friendDate` | `string` | `2017-06-18` | 成为挚友 / 约定结伴的日期，格式建议 `YYYY-MM-DD`。 |
 | `motto` | `string` | 未设置 | 页面主文案。未设置时回退到 `quotes[0]`。 |
-| `secretMessage` | `string` | `感谢相遇，余生请多指教。（默认末尾附加符号）` | 点击彩蛋后的秘密文案。 |
+| `secretMessage` | `string` | `谢谢你在。愿我们的友情像海：深而不语，久而不散。🌊` | 点击彩蛋后的秘密文案。 |
 | `loadingLabel` | `string` | `正在为你准备...` | 首屏加载文案。 |
-| `welcomeMessage` | `string` | `欢迎来到我们的专属页面（默认末尾附加符号）` | 解锁后欢迎语兜底文案。 |
+| `welcomeMessage` | `string` | `欢迎来到我们的专属页面 💙` | 解锁后欢迎语兜底文案。 |
 | `enableWelcomeMessage` | `boolean` | `true` | 是否启用欢迎语弹出功能（包含动态时段问候与访客识别）。 |
 | `defaultTheme` | `'light' \| 'dark' \| 'auto'` | `dark` | 默认主题风格。设置为 `auto` 时根据系统偏好自动选择，并在系统深浅色变化时自动同步；用户手动切换后偏好持久化到 localStorage，覆盖 auto 行为。 |
 | `siteLocale` | `'zh-CN' \| 'en-US'` | `zh-CN` | 站点语言。决定页面界面文案、模块标题、按钮、提示语的语言版本。可选值：`zh-CN`（中文）、`en-US`（英文）。 |
@@ -47,14 +47,15 @@
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `milestones` | `Milestone[]` | 内置 4 条 | 里程碑时间线数据。移动端达到 6 条、桌面端达到 8 条时，前端自动切换为横向滚动时间线（保留完整文案）。 |
-| `quotes` | `string[]` | 内置多条 | 轮播/随机文案来源。会去重并去空白。 |
+| `milestones` | `Milestone[]` | 内置 5 条 | 里程碑时间线数据。移动端达到 6 条、桌面端达到 8 条时，前端自动切换为横向滚动时间线（保留完整文案）。 |
+| `quotes` | `string[]` | 内置多条 | 轮播/随机文案来源，默认取自「海内存知己」等友情句。会去重并去空白。 |
 | `photos` | `Photo[]` | 内置 3 条 | 照片墙素材。 |
 | `stats` | `StatItem[]` | 内置 3 条 | 数据卡片内容。可选。 |
-| `statsMode` | `'auto' \| 'manual' \| 'hybrid'` | `hybrid` | 数字模块数据策略：`auto` 纯自动计算，`manual` 纯手动配置，`hybrid` 手动优先并自动补齐；自动统计会遵循 `sections` 开关过滤；开启计时器时不再显示相恋/婚姻天数。 |
+| `statsMode` | `'auto' \| 'manual' \| 'hybrid'` | `hybrid` | 数字模块数据策略：`auto` 纯自动计算，`manual` 纯手动配置，`hybrid` 手动优先并自动补齐；自动统计会遵循 `sections` 开关过滤；开启计时器时不再显示相识/结伴天数。 |
 | `statsShowVisitCount` | `boolean` | `false` | 是否在数字模块显示本机访问次数（只统计当前设备）。 |
-| `wishes` | `WishItem[]` | 内置 3 条 | 愿望列表。可选。 |
-| `timers` | `TimeMark[]` | 恋爱时光、婚姻时光 | 计时器列表。 |
+| `wishes` | `WishItem[]` | 内置 3 条 | 心愿列表。可选。 |
+| `letters` | `Letter[]` | 内置 2 封 | 「信笺」区块内容：信件照片、正文与朗读音频。素材建议放在 `public/letters/`。 |
+| `timers` | `TimeMark[]` | 相识时光、结伴时光 | 计时器列表。 |
 | `anniversaries` | `AnniversaryMark[]` | 内置 3 条 | 纪念日卡片与庆祝文案来源。 |
 
 ### 音乐与分享
@@ -70,18 +71,18 @@
 | `music.rememberState` | `boolean` | `true` | 是否记忆曲目索引、音量与播放模式。 |
 | `music.smartShuffleWindow` | `number` | `3` | 随机播放时的“近期不重复”窗口大小（最小 `1`）。 |
 | `music.tracks` | `MusicTrack[]` | 空数组 | 歌单列表。开源仓库默认不附带音频文件。 |
-| `shareTemplates` | `string[]` | `classic/minimal/romantic` | 兼容保留字段。当前纪念卡生成固定单一样式，不再弹出模板选择。 |
+| `shareTemplates` | `string[]` | `classic/minimal/wave` | 兼容保留字段。当前纪念卡生成固定单一样式，不再弹出模板选择。 |
 
 ### SEO 与统计
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `googleAnalyticsId` | `string` | 空字符串 | Google Analytics 统计 ID。空值表示关闭。 |
-| `siteUrl` | `string` | `https://love.example.com` | 站点基准 URL，用于 SEO 与 Open Graph。 |
-| `siteName` | `string` | 未设置 | 站点名称（用于 `application-name`、`apple-mobile-web-app-title`、`og:site_name`、`manifest.name`）。未设置时回退到页面 `title`。 |
+| `siteUrl` | `string` | `https://friend.example.com` | 站点基准 URL，用于 SEO 与 Open Graph。 |
+| `siteName` | `string` | `Friend Page` | 站点名称（用于 `application-name`、`apple-mobile-web-app-title`、`og:site_name`、`manifest.name`）。 |
 | `seoDescription` | `string` | 内置描述 | 页面描述，建议按人名与纪念日定制。 |
-| `siteImage` | `string` | 未设置 | 站点代表图（SEO/分享封面）。优先取此项，否则取 `photos[0].url`，最后兜底 `/og.png`。 |
-| `siteLogo` | `string` | 未设置 | 主屏幕图标（`apple-touch-icon` / `msapplication-TileImage` / `manifest.icons`）。优先取此项，未设置时回退到 `siteImage` 的解析结果。 |
+| `siteImage` | `string` | `未设置` | 站点代表图（SEO/分享封面）。优先取此项，否则取 `photos[0].url`，最后兜底 `/og.png`。 |
+| `siteLogo` | `string` | `未设置` | 主屏幕图标（`apple-touch-icon` / `msapplication-TileImage` / `manifest.icons`）。优先取此项，未设置时回退到 `siteImage` 的解析结果。 |
 | `iosStartupImages` | `StartupImage[]` | 未设置 | iOS 启动图配置。可为每项设置 `src` 与可选 `media`（写入 `apple-touch-startup-image`）。未设置或无有效项时回退到 `siteImage` 解析结果。 |
 | `privacy` | `object` | 见下表 | 私域访问策略。默认启用私密模式与 noindex。 |
 
@@ -96,7 +97,7 @@
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `includeDefaultAnniversaries` | `boolean` | `false` | 是否保留默认纪念日。 |
+| `includeDefaultAnniversaries` | `boolean` | `false` | 是否保留默认纪念日（默认为「相识纪念日」与「结伴纪念日」）。 |
 | `anniversaryCountdownThreshold` | `number` | `10` | 进入“临近”状态的阈值（天）。 |
 | `anniversarySortOrder` | `'asc' \| 'desc' \| 'default'` | `asc` | 纪念日排序方式。`default` 等同 `asc`。 |
 
@@ -105,7 +106,7 @@
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `sections` | `object` | 见下表 | 控制首页各功能区显示/隐藏。 |
-| `sectionOrder` | `string[]` | `['todaySummary','stats','timers','timeline','anniversary','wishes']` | 首页主体区块的显示顺序。只写想调整的几项即可，没写的按默认顺序排在后面；无效或重复的值会被忽略。照片墙固定在最后。 |
+| `sectionOrder` | `string[]` | `['todaySummary','stats','timers','timeline','letters','anniversary','wishes']` | 首页主体区块的显示顺序。只写想调整的几项即可，没写的按默认顺序排在后面；无效或重复的值会被忽略。照片墙固定在最后。 |
 
 `sections` 子项：
 
@@ -114,9 +115,10 @@
 | `sections.todaySummary` | `boolean` | `true` | 今日摘要区块。 |
 | `sections.stats` | `boolean` | `true` | 数据卡片区块。 |
 | `sections.timeline` | `boolean` | `true` | 里程碑时间线区块。 |
-| `sections.timers` | `boolean` | `true` | 时光印记区块。 |
+| `sections.timers` | `boolean` | `true` | 同行时光区块。 |
+| `sections.letters` | `boolean` | `true` | 信笺（信件照片 + 正文 + 朗读）区块。 |
 | `sections.anniversary` | `boolean` | `true` | 纪念日区块。 |
-| `sections.wishes` | `boolean` | `true` | 愿望清单区块。 |
+| `sections.wishes` | `boolean` | `true` | 心愿清单区块。 |
 | `sections.photoWall` | `boolean` | `true` | 照片墙区块。 |
 | `sections.themeToggle` | `boolean` | `true` | 主题切换按钮。 |
 | `sections.share` | `boolean` | 未设置（按组件默认显示） | 浮动分享按钮显示开关。 |
@@ -166,6 +168,35 @@
 | `url` | `string` | 是 | 图片地址。 |
 | `caption` | `string` | 否 | 图片说明。 |
 
+### `Letter`
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `title` | `string` | 是 | 信件标题。 |
+| `date` | `string` | 否 | 写信日期，建议 `YYYY-MM-DD`，会显示为 `YYYY.MM.DD`。 |
+| `from` | `string` | 否 | 写信人。 |
+| `to` | `string` | 否 | 收信人，与 `from` 一起显示为「小汐 写给 阿澄」。 |
+| `summary` | `string` | 否 | 卡片摘要；不填时取正文开头。 |
+| `text` | `string` | 否 | 信件正文。换行会保留，空行分段。 |
+| `images` | `LetterImage[]` | 否 | 信件照片或扫描件，多张时可翻页、看缩略图。 |
+| `audio` | `LetterAudio` | 否 | 朗读音频。 |
+
+`text`、`images`、`audio` 至少提供一项，否则该条目会被忽略。
+
+### `LetterImage`
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `src` | `string` | 是 | 图片地址，如 `/letters/letter-1.jpg`（放在 `public/letters/`）或完整 URL。 |
+| `alt` | `string` | 否 | 无障碍描述，默认回退到信件标题。 |
+
+### `LetterAudio`
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `src` | `string` | 是 | 音频地址，推荐 mp3 / m4a / ogg。 |
+| `title` | `string` | 否 | 播放器上显示的说明，如「小汐读给你听」。 |
+
 ### `TimeMark`
 
 | 字段 | 类型 | 必填 | 说明 |
@@ -197,7 +228,7 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `text` | `string` | 是 | 愿望内容。 |
+| `text` | `string` | 是 | 心愿内容。 |
 | `done` | `boolean` | 否 | 是否已完成。 |
 
 ### `MusicTrack`
@@ -243,6 +274,7 @@
   - `smartShuffleWindow` 至少为 `1`；
   - `tracks` 会去重并过滤不合法项（必须包含 `id/src/title`）。
   - 开源仓库默认不提供音频素材，请自行添加有权分发的文件后再启用。
+- `letters`：过滤掉没有标题或没有任何内容（正文/图片/音频）的条目；图片按 `src` 去重；`title + date` 相同的只保留第一封。
 - `timers`：按 `label|icon|date` 去重。
 - `anniversaries`：`includeDefaultAnniversaries` 未设置时，若 `anniversaries` 为空则自动补默认两项；最终按 `label|icon|date` 去重。
 - `statsMode`：仅接受 `auto/manual/hybrid`，非法值回退 `hybrid`。
@@ -253,18 +285,18 @@
 
 ## 环境变量覆盖
 
-可通过 `VITE_LOVE_CONFIG_JSON` 覆盖默认配置。
+可通过 `VITE_FRIEND_CONFIG_JSON` 覆盖默认配置。
 
 ### 方式一：传 JSON 字符串
 
 ```bash
-VITE_LOVE_CONFIG_JSON='{"boy":"LEON","sections":{"photoWall":false}}' npm run build
+VITE_FRIEND_CONFIG_JSON='{"nameA":"LEON","sections":{"photoWall":false}}' npm run build
 ```
 
 ### 方式二：传 JSON 文件路径
 
 ```bash
-VITE_LOVE_CONFIG_JSON='./config.json' npm run build
+VITE_FRIEND_CONFIG_JSON='./config.json' npm run build
 ```
 
 路径支持：
@@ -280,10 +312,10 @@ VITE_LOVE_CONFIG_JSON='./config.json' npm run build
 
 ```json
 {
-  "boy": "LEON",
-  "girl": "Alice",
-  "loveDate": "2020-01-01",
-  "marriageDate": "2022-05-20"
+  "nameA": "LEON",
+  "nameB": "Alice",
+  "meetDate": "2016-09-01",
+  "friendDate": "2017-06-18"
 }
 ```
 
@@ -292,12 +324,12 @@ VITE_LOVE_CONFIG_JSON='./config.json' npm run build
 ```json
 {
   "siteLocale": "en-US",
-  "boy": "LEON",
-  "girl": "Alice"
+  "nameA": "LEON",
+  "nameB": "Alice"
 }
 ```
 
-### 关闭照片墙与愿望清单
+### 关闭照片墙与心愿清单
 
 ```json
 {
@@ -308,6 +340,40 @@ VITE_LOVE_CONFIG_JSON='./config.json' npm run build
 }
 ```
 
+### 添加一封旧信（图片 + 正文 + 朗读）
+
+```json
+{
+  "letters": [
+    {
+      "title": "写给你的第一封信",
+      "date": "2016-10-09",
+      "from": "小汐",
+      "to": "阿澄",
+      "summary": "那天在图书馆，你替我占了靠窗的位置。",
+      "text": "第一段……\n\n第二段……",
+      "images": [
+        { "src": "/letters/letter-1.jpg", "alt": "手写信第一页" },
+        { "src": "/letters/letter-2.jpg", "alt": "手写信第二页" }
+      ],
+      "audio": { "src": "/letters/letter-1.mp3", "title": "小汐读给你听" }
+    }
+  ]
+}
+```
+
+素材放到仓库的 `public/letters/` 目录，构建后会原样发布到 `/letters/...`。
+
+### 只保留一个计时器（相识时光）
+
+```json
+{
+  "timers": [
+    { "label": "相识时光", "icon": "💧", "date": "2016-09-01" }
+  ]
+}
+```
+
 ### 启用密码拦截与防暴力尝试
 
 ```json
@@ -315,9 +381,9 @@ VITE_LOVE_CONFIG_JSON='./config.json' npm run build
   "passwordConfig": {
     "enabled": true,
     "password": "your-password",
-    "hint": "请输入访问密码",
+    "hint": "请输入访问暗号",
     "successMessage": "验证通过",
-    "errorMessage": "密码错误",
+    "errorMessage": "暗号错误",
     "bruteForceProtection": {
       "enabled": true,
       "freeAttempts": 5,
@@ -335,10 +401,11 @@ VITE_LOVE_CONFIG_JSON='./config.json' npm run build
 - 前端密码保护用于提高访问门槛，不等同后端鉴权；密码或其等价校验值仍可被浏览器端获取。
 - 生产环境建议通过环境变量注入覆盖配置，避免直接改仓库默认值。
 - 不要在源码中硬编码真实密钥或敏感凭证。
+- 本地存储键前缀已改为 `friend-page-`（`friend-page-local-store` / `friend-page-session-store`），旧站点的主题、访问次数等本地状态不会迁移。
 
 ## 排错建议
 
-- 构建时报 `Failed to parse VITE_LOVE_CONFIG_JSON`：检查 JSON 语法或路径。
-- 覆盖不生效：确认字段路径正确，且未把对象误写为数组。
+- 构建时报 `Failed to parse VITE_FRIEND_CONFIG_JSON`：检查 JSON 语法或路径。
+- 覆盖不生效：确认字段路径正确，且未把对象误写为数组；旧字段名（`boy` / `girl` / `loveDate` / `marriageDate`）已废弃，需改为 `nameA` / `nameB` / `meetDate` / `friendDate`。
 - 数组内容异常：确认你预期的是“整段替换”，而不是增量合并。
 - 密码仍可明文访问：确认 `passwordConfig.enabled=true` 且 `password` 非空，并重新执行构建。

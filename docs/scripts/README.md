@@ -5,7 +5,7 @@
 - `src/scripts/app/payload.ts`
   - 负责解析并归一化 `AppScript` 的 JSON 载荷。
 - `src/scripts/app/initApp.ts`
-  - 负责初始化页面通用交互（文案轮播、滚动显隐、点击爱心、彩蛋、欢迎提示）。
+  - 负责初始化页面通用交互（文案轮播、滚动显隐、点击水面涟漪、彩蛋、欢迎提示）。
 
 ## Anniversary 脚本
 
@@ -27,4 +27,4 @@
 - 组件内需要被 Astro 打包的脚本，使用 `<script>`，不要手动写 `type="module"`。
 - `define:vars` 脚本会以内联方式输出，禁止在其中使用 `import`。
 - 需要服务端传值且又要 `import` 时，先用 `application/json` payload 注入数据，再在独立打包脚本中读取。
-- 回归保护见 `tests/astro-script-safety.test.ts`。
+- 回归保护见 `tests/config-defaults.test.ts`（配置模型）与 `npm run build`。

@@ -1,5 +1,5 @@
 /**
- * Love Page — 中文消息字典
+ * Friend Page — 中文消息字典
  */
 
 import type { LocaleMessages } from '../utils';
@@ -7,11 +7,12 @@ import type { LocaleMessages } from '../utils';
 export const MESSAGES_ZH_CN: LocaleMessages = {
   sections: {
     todaySummary: '今日摘要',
-    timers: '时光印记',
+    timers: '同行时光',
     timeline: '我们的故事',
+    letters: '信笺',
     anniversary: '纪念日',
-    wishes: '愿望清单',
-    stats: '我们的数字',
+    wishes: '心愿清单',
+    stats: '同行数字',
   },
   actions: {
     generateCard: '生成纪念卡',
@@ -26,7 +27,7 @@ export const MESSAGES_ZH_CN: LocaleMessages = {
     close: '关闭',
   },
   footer: {
-    madeWithLove: '用爱制作',
+    madeWithCare: '用心制作',
     viewOnGithub: '在 GitHub 上查看',
   },
   loader: {
@@ -34,17 +35,17 @@ export const MESSAGES_ZH_CN: LocaleMessages = {
   },
   password: {
     title: '私密空间',
-    hint: '请输入我们的专属密码',
-    placeholder: '请输入密码',
-    success: '欢迎进入我们的专属空间 ❤️',
-    error: '密码好像不太对哦，再试试看？',
+    hint: '请输入我们的专属暗号',
+    placeholder: '请输入暗号',
+    success: '欢迎回到我们的专属空间 💙',
+    error: '暗号好像不太对哦，再试试看？',
     submit: '确认',
     rateLimitMessage: '尝试过于频繁，请在 {seconds} 秒后重试',
   },
   todaySummary: {
     title: '今日摘要',
-    greeting: '欢迎来到我们的专属页面 ♥',
-    returning: '欢迎回来，今天也要开心哦 ♥',
+    greeting: '欢迎来到我们的专属页面 💙',
+    returning: '欢迎回来，今天也一起加油 💙',
     defaultPrimary: '今天也值得纪念。',
     defaultSecondary: '记录当下，一起生成一张纪念卡。',
     todayPrimary: '今天是我们的{displayLabel}',
@@ -66,24 +67,24 @@ export const MESSAGES_ZH_CN: LocaleMessages = {
     download: '下载图片',
     close: '关闭',
     closePreview: '关闭预览',
-    mottoFallback: '把今天，写成我们的纪念。',
+    mottoFallback: '把今天，写进我们的故事里。',
     daysUnit: '天',
     countdownCaption: '距离{displayLabel}还有',
     todayCaption: '{displayLabel}',
     todayHero: '就是今天',
-    togetherCaption: '我们已经在一起',
-    loveLabel: '相恋',
-    marriageLabel: '婚姻',
+    togetherCaption: '我们已经相识',
+    meetLabel: '相识',
+    friendLabel: '结伴',
     durationValue: '{years} 年 {days} 天',
-    footerText: 'Love Page · 专属纪念卡',
-    previewSubtitle: '可下载后分享给家人，记录此刻。',
+    footerText: 'Friend Page · 专属纪念卡',
+    previewSubtitle: '可下载后分享给朋友，记录此刻。',
   },
   stats: {
-    loveDays: '相恋天数',
-    marriageDays: '婚姻天数',
+    meetDays: '相识天数',
+    friendDays: '结伴天数',
     milestoneCount: '里程碑节点',
     photoCount: '照片回忆',
-    wishCompletion: '愿望完成率',
+    wishCompletion: '心愿完成率',
     visitCount: '本机访问次数',
     deviceOnly: '仅本设备',
     firstVisit: '首次访问',
@@ -103,11 +104,23 @@ export const MESSAGES_ZH_CN: LocaleMessages = {
     clickToClose: '点击任意处关闭',
     suffix: '纪念日',
     templates: {
-      normal: '✨ 距离{displayLabel}，还有 {gap} 天',
+      normal: '🌊 距离{displayLabel}，还有 {gap} 天',
       soon: '💫 还有 {gap} 天，就是{displayLabel}啦！',
       today: '🎉 今天是{displayLabel}！🎉',
       celebrate: '{displayLabel}快乐',
     },
+  },
+  letters: {
+    open: '展开这封信',
+    close: '关闭',
+    to: '写给',
+    imageCount: '{count} 张信纸',
+    audio: '朗读',
+    play: '播放朗读',
+    pause: '暂停朗读',
+    prevImage: '上一张',
+    nextImage: '下一张',
+    imageFallback: '信件照片',
   },
   photoWall: {
     title: '照片墙',
@@ -133,8 +146,8 @@ export const MESSAGES_ZH_CN: LocaleMessages = {
     },
   },
   seo: {
-    keywordsTemplate: '情侣纪念日,结婚纪念日,恋爱时光,婚姻时光,{boy},{girl},{motto}',
-    descriptionTemplate: '{boy} 与 {girl} 的专属爱页面 · {motto}',
+    keywordsTemplate: '友情纪念日,好友纪念,相识时光,结伴时光,{nameA},{nameB},{motto}',
+    descriptionTemplate: '{nameA} 与 {nameB} 的专属友情页 · {motto}',
   },
   timers: {
     years: '年',
@@ -142,8 +155,8 @@ export const MESSAGES_ZH_CN: LocaleMessages = {
     hours: '时',
     minutes: '分',
     seconds: '秒',
-    datingLabel: '相恋时光',
-    marriageLabel: '婚姻时光',
+    meetLabel: '相识时光',
+    friendLabel: '结伴时光',
   },
   timeline: {
     ariaLabel: '我们的故事时间线',

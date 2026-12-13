@@ -41,8 +41,8 @@ const timelineHint = messages?.timeline?.hint || DEFAULT_MESSAGES.timeline.hint;
         </div>
       ))}
       <div class="timeline-node timeline-node-now">
-        <div class="text-sm sm:text-base mb-1.5">✨</div>
-        <div class="timeline-dot glow-gold"></div>
+        <div class="text-sm sm:text-base mb-1.5">🌊</div>
+        <div class="timeline-dot glow-spray"></div>
         <div class="timeline-date text-white/50 text-[11px] sm:text-xs mt-1.5">{timelineNow}</div>
         <div class="timeline-label text-white/60 text-xs sm:text-sm">{timelineNow}</div>
       </div>
@@ -307,7 +307,7 @@ const timelineHint = messages?.timeline?.hint || DEFAULT_MESSAGES.timeline.hint;
       overlay.innerHTML =
         `<div class="story-card glass">` +
         `<button class="story-close" aria-label="${closeLabel}">×</button>` +
-        `<div class="text-pink-300/70 text-sm mb-2">${escapeHtml(icon + ' ' + label + ' · ' + date)}</div>` +
+        `<div class="text-sky-300/70 text-sm mb-2">${escapeHtml(icon + ' ' + label + ' · ' + date)}</div>` +
         `<p class="text-white/90 text-sm sm:text-base leading-relaxed"></p>` +
         `</div>`;
       (overlay.querySelector('p') as HTMLElement).textContent = story;

@@ -72,20 +72,17 @@ function initScrollReveal() {
   });
 }
 
-function initClickHearts() {
-  function spawnHearts(x: number, y: number, count: number) {
-    const icons = ['❤', '💕', '♥'];
+function initClickRipples() {
+  function spawnRipples(x: number, y: number, count: number) {
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
         const el = document.createElement('div');
-        el.className = 'click-heart';
-        el.textContent = icons[Math.floor(Math.random() * icons.length)] || '♥';
-        el.style.left = `${x + (Math.random() - 0.5) * 40}px`;
-        el.style.top = `${y + (Math.random() - 0.5) * 40}px`;
-        el.style.fontSize = `${10 + Math.random() * 14}px`;
+        el.className = 'click-ripple';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1400);
-      }, i * 70);
+        setTimeout(() => el.remove(), 1200);
+      }, i * 160);
     }
   }
 
@@ -93,7 +90,7 @@ function initClickHearts() {
     const target = event.target;
     if (!(target instanceof Element)) return;
     if (target.closest('.music-btn, .music-panel, .photo-wall-entry, .photo-wall-overlay, button')) return;
-    spawnHearts(event.clientX, event.clientY, 3);
+    spawnRipples(event.clientX, event.clientY, 2);
   });
 
   document.addEventListener(
@@ -104,7 +101,7 @@ function initClickHearts() {
       if (target.closest('.music-btn, .music-panel, .photo-wall-entry, .photo-wall-overlay, button')) return;
       const touch = event.touches[0];
       if (!touch) return;
-      spawnHearts(touch.clientX, touch.clientY, 2);
+      spawnRipples(touch.clientX, touch.clientY, 1);
     },
     { passive: true },
   );
@@ -112,8 +109,8 @@ function initClickHearts() {
 
 function initEasterEgg(secretMessage: string, closeLabel?: string) {
   const hero = document.getElementById('heroSection');
-  const heart = hero?.querySelector('.hero-heart');
-  let heartClicks = 0;
+  const wave = hero?.querySelector('.hero-wave');
+  let waveClicks = 0;
   let clickTimer = 0;
   let longPressTimer = 0;
 
@@ -149,16 +146,16 @@ function initEasterEgg(secretMessage: string, closeLabel?: string) {
     showSecret();
   });
 
-  heart?.addEventListener('click', (event) => {
+  wave?.addEventListener('click', (event) => {
     event.stopPropagation();
-    heartClicks += 1;
+    waveClicks += 1;
     if (clickTimer) clearTimeout(clickTimer);
     clickTimer = window.setTimeout(() => {
-      heartClicks = 0;
+      waveClicks = 0;
     }, 1500);
 
-    if (heartClicks >= 5) {
-      heartClicks = 0;
+    if (waveClicks >= 5) {
+      waveClicks = 0;
       showSecret();
     }
   });
@@ -197,7 +194,7 @@ function emitToast(message: string, duration = 3200) {
 }
 
 function initWelcomeFlow(payload: AppPayload) {
-  const store = window.__LOVE_STORE__;
+  const store = window.__FRIEND_STORE__;
   const i18n = payload.i18n;
 
   function getDynamicMessage(defaultMsg: string): string {
@@ -223,7 +220,7 @@ function initWelcomeFlow(payload: AppPayload) {
       store?.setSession(STORAGE_KEYS.visited, '1');
 
       if (isReturning) {
-        message = i18n?.welcomeMessage?.returning || '欢迎回来，想你啦 ♥';
+        message = i18n?.welcomeMessage?.returning || '欢迎回来，今天也一起加油 💙';
       } else {
         store?.setLocal(STORAGE_KEYS.returningVisitor, '1');
         message = getDynamicMessage(message);
@@ -284,7 +281,7 @@ export function initAppEffects(options?: { payloadElementId?: string }) {
   const payload = readPayload(options?.payloadElementId || 'app-script-payload');
   initMotto(payload.quotes);
   initScrollReveal();
-  initClickHearts();
+  initClickRipples();
   initEasterEgg(payload.secretMessage, payload.i18n?.easterEgg?.close);
   initWelcomeFlow(payload);
 }

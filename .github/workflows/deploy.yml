@@ -11,6 +11,10 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,10 +24,23 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - name: Check config secret
+        env:
+          CONFIG_JSON: ${{ secrets.FRIEND_CONFIG_JSON }}
+        run: |
+          if [ -z "$CONFIG_JSON" ]; then
+            echo "::warning title=缺少 FRIEND_CONFIG_JSON::未配置 Secret，本次构建会使用默认示例内容（阿澄 / 小汐）。请到 Settings → Secrets and variables → Actions 添加。"
+          else
+            echo "已读取 FRIEND_CONFIG_JSON（${#CONFIG_JSON} 字符）"
+          fi
+
       - run: npm ci
+
       - run: npm run build
         env:
-          VITE_LOVE_CONFIG_JSON: ${{ secrets.LOVE_CONFIG_JSON }}
+          VITE_FRIEND_CONFIG_JSON: ${{ secrets.FRIEND_CONFIG_JSON }}
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

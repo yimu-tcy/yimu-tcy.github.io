@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Loader from '../components/Loader.astro';
 import Starfield from '../components/Starfield.astro';
-import FloatingHearts from '../components/FloatingHearts.astro';
+import FloatingBubbles from '../components/FloatingBubbles.astro';
 import Hero from '../components/Hero.astro';
 import TodaySummary from '../components/TodaySummary.astro';
 import Stats from '../components/Stats.astro';
 import Timeline from '../components/Timeline.astro';
 import Timers from '../components/Timers.astro';
+import Letters from '../components/Letters.astro';
 import WishList from '../components/WishList.astro';
 import Anniversary from '../components/Anniversary.astro';
 import Share from '../components/Share.astro';
@@ -23,7 +24,7 @@ import { LOCALE_CODES, DEFAULT_LOCALE, isValidLocale } from '../i18n/locales';
 
 let siteLocale = CONFIG.siteLocale || DEFAULT_LOCALE;
 if (!isValidLocale(siteLocale)) {
-  console.warn(`[Love Page] Invalid siteLocale "${siteLocale}", falling back to "${DEFAULT_LOCALE}"`);
+  console.warn(`[Friend Page] Invalid siteLocale "${siteLocale}", falling back to "${DEFAULT_LOCALE}"`);
   siteLocale = DEFAULT_LOCALE;
 }
 const messages = getMessages(siteLocale as LocaleCode);
@@ -33,7 +34,7 @@ const sectionOrder = resolveSectionOrder(CONFIG);
 ---
 
 <BaseLayout
-  title={`${CONFIG.boy} ♥ ${CONFIG.girl}`}
+  title={`${CONFIG.nameA} 〰 ${CONFIG.nameB}`}
   config={CONFIG}
   locale={siteLocale}
   messages={messages}
@@ -42,7 +43,7 @@ const sectionOrder = resolveSectionOrder(CONFIG);
   <GoogleAnalytics config={CONFIG} />
   <Loader messages={messages} />
   <Starfield />
-  <FloatingHearts />
+  <FloatingBubbles />
 
   <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8 main-content" style="gap: var(--section-gap);">
     <Hero config={CONFIG} />
@@ -67,6 +68,13 @@ const sectionOrder = resolveSectionOrder(CONFIG);
               <Timeline config={CONFIG} messages={messages} />
             </section>
           );
+        case 'letters':
+          return CONFIG.letters?.length ? (
+            <section class="w-full max-w-xl sm:max-w-2xl lg:max-w-3xl flex flex-col items-center">
+              <h2 class="section-title reveal w-full">{messages.sections.letters}</h2>
+              <Letters config={CONFIG} messages={messages} />
+            </section>
+          ) : null;
         case 'anniversary':
           return (
             <section class="w-full max-w-xl sm:max-w-2xl lg:max-w-3xl flex flex-col items-center">

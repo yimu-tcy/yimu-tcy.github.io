@@ -1,5 +1,5 @@
 /**
- * Love Page — 配置入口
+ * Friend Page — 配置入口
  *
  * 说明：
  * - 类型定义位于 ./config/types.ts
@@ -18,6 +18,9 @@ export type {
   AnniversaryMark,
   Config,
   ConfigPatch,
+  Letter,
+  LetterAudio,
+  LetterImage,
   Milestone,
   MusicConfig,
   MusicPlayMode,
@@ -38,6 +41,7 @@ export type {
 export {
   resolveAnniversaries,
   resolveIosStartupImages,
+  resolveLetters,
   resolveMotto,
   resolveMusic,
   resolvePrivacySettings,
@@ -55,7 +59,7 @@ function protectPassword(password: string): string {
   return encryptPassword(password);
 }
 
-const ENV_CONFIG_PATCH = parseEnvConfigPatch(import.meta.env.VITE_LOVE_CONFIG_JSON);
+const ENV_CONFIG_PATCH = parseEnvConfigPatch(import.meta.env.VITE_FRIEND_CONFIG_JSON);
 const RAW_CONFIG: Config = deepMerge(DEFAULT_CONFIG, ENV_CONFIG_PATCH);
 
 if (RAW_CONFIG.passwordConfig?.enabled && RAW_CONFIG.passwordConfig.password) {

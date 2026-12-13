@@ -14,10 +14,10 @@ const motto = resolveMotto(config);
 const anniversaries = resolveAnniversaries(config);
 const sharePayload = {
   locale: config.siteLocale || 'zh-CN',
-  boy: config.boy,
-  girl: config.girl,
-  loveDate: config.loveDate,
-  marriageDate: config.marriageDate,
+  nameA: config.nameA,
+  nameB: config.nameB,
+  meetDate: config.meetDate,
+  friendDate: config.friendDate,
   anniversaries,
   countdownThreshold: config.anniversaryCountdownThreshold ?? 10,
   motto,
@@ -30,8 +30,8 @@ const sharePayload = {
     todayCaption: m.share.todayCaption,
     todayHero: m.share.todayHero,
     togetherCaption: m.share.togetherCaption,
-    loveLabel: m.share.loveLabel,
-    marriageLabel: m.share.marriageLabel,
+    meetLabel: m.share.meetLabel,
+    friendLabel: m.share.friendLabel,
     durationValue: m.share.durationValue,
     startedFrom: m.anniversary.startedFrom,
     footerText: m.share.footerText,
@@ -55,10 +55,10 @@ const sharePayload = {
 
   const payload = readJsonPayload('share-script-payload', {
     locale: 'zh-CN',
-    boy: '',
-    girl: '',
-    loveDate: '',
-    marriageDate: '',
+    nameA: '',
+    nameB: '',
+    meetDate: '',
+    friendDate: '',
     anniversaries: [],
     countdownThreshold: 10,
     motto: '',
@@ -69,46 +69,46 @@ const sharePayload = {
 
   const memorialCardPalette = {
     dark: {
-      bgTop: '#1d1132',
-      bgBottom: '#0c0a1c',
-      blobA: 'rgba(255, 107, 157, 0.30)',
-      blobB: 'rgba(255, 190, 110, 0.16)',
-      star: '255, 255, 255',
+      bgTop: '#0a2b47',
+      bgBottom: '#04101d',
+      blobA: 'rgba(74, 168, 255, 0.32)',
+      blobB: 'rgba(155, 232, 255, 0.18)',
+      star: '190, 236, 255',
       frame: 'rgba(255, 255, 255, 0.14)',
       eyebrow: 'rgba(255, 255, 255, 0.55)',
       names: '#ffffff',
-      motto: 'rgba(255, 226, 238, 0.86)',
+      motto: 'rgba(210, 242, 255, 0.86)',
       caption: 'rgba(255, 255, 255, 0.8)',
-      heroFrom: '#ff8fb1',
-      heroTo: '#ffd27a',
-      unit: 'rgba(255, 214, 231, 0.92)',
+      heroFrom: '#7fd4ff',
+      heroTo: '#3b82f6',
+      unit: 'rgba(190, 236, 255, 0.92)',
       meta: 'rgba(255, 255, 255, 0.5)',
       divider: 'rgba(255, 255, 255, 0.16)',
-      heart: '#ff6b9d',
+      drop: '#4aa8ff',
       statLabel: 'rgba(255, 255, 255, 0.55)',
       statValue: '#ffffff',
       footer: 'rgba(255, 255, 255, 0.38)',
     },
     light: {
-      bgTop: '#fff8fb',
-      bgBottom: '#ffecf3',
-      blobA: 'rgba(255, 107, 157, 0.20)',
-      blobB: 'rgba(255, 186, 110, 0.20)',
-      star: '214, 51, 108',
-      frame: 'rgba(163, 49, 93, 0.16)',
-      eyebrow: '#8a6b78',
-      names: '#3a2230',
-      motto: '#7a4f65',
-      caption: '#5c4250',
-      heroFrom: '#e0457b',
-      heroTo: '#e8873a',
-      unit: '#a3315d',
-      meta: '#8a6b78',
-      divider: 'rgba(163, 49, 93, 0.18)',
-      heart: '#e0457b',
-      statLabel: '#8a6b78',
-      statValue: '#3a2230',
-      footer: '#a08894',
+      bgTop: '#f2fbff',
+      bgBottom: '#ddf2ff',
+      blobA: 'rgba(74, 168, 255, 0.22)',
+      blobB: 'rgba(56, 189, 248, 0.20)',
+      star: '31, 111, 235',
+      frame: 'rgba(23, 50, 71, 0.16)',
+      eyebrow: '#4f7189',
+      names: '#10283d',
+      motto: '#3a6178',
+      caption: '#33566e',
+      heroFrom: '#0c5fa8',
+      heroTo: '#2f9fd8',
+      unit: '#1c5e86',
+      meta: '#4f7189',
+      divider: 'rgba(23, 50, 71, 0.18)',
+      drop: '#1f6feb',
+      statLabel: '#4f7189',
+      statValue: '#10283d',
+      footer: '#7c99ac',
     },
   };
 
@@ -173,12 +173,14 @@ const sharePayload = {
     return current;
   }
 
-  function drawHeart(ctx, cx, cy, size, color) {
+  // 水滴：上尖下圆，作为卡面分隔符号
+  function drawDrop(ctx, cx, cy, size, color) {
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(cx, cy + size * 0.4);
-    ctx.bezierCurveTo(cx - size, cy - size * 0.2, cx - size * 0.4, cy - size * 0.9, cx, cy - size * 0.35);
-    ctx.bezierCurveTo(cx + size * 0.4, cy - size * 0.9, cx + size, cy - size * 0.2, cx, cy + size * 0.4);
+    ctx.moveTo(cx, cy - size);
+    ctx.bezierCurveTo(cx + size * 0.55, cy - size * 0.3, cx + size * 0.75, cy + size * 0.15, cx + size * 0.75, cy + size * 0.45);
+    ctx.arc(cx, cy + size * 0.45, size * 0.75, 0, Math.PI);
+    ctx.bezierCurveTo(cx - size * 0.75, cy + size * 0.15, cx - size * 0.55, cy - size * 0.3, cx, cy - size);
     ctx.fill();
   }
 
@@ -265,7 +267,7 @@ const sharePayload = {
       ctx.fillText(displayDate, W / 2, 150);
       if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
-      const names = `${payload.boy} ♥ ${payload.girl}`;
+      const names = `${payload.nameA} 〰 ${payload.nameB}`;
       ctx.fillStyle = palette.names;
       fitFont(ctx, names, 'bold ', 84, "'Dancing Script', cursive", W - 220, 48);
       ctx.fillText(names, W / 2, 270);
@@ -274,12 +276,12 @@ const sharePayload = {
       ctx.font = `40px ${handFont}`;
       drawWrappedText(ctx, payload.motto || ui.mottoFallback, W / 2, 345, W - 260, 56, 2);
 
-      // 主视觉：倒计时天数 / 今天 / 在一起的天数
-      let icon = '💕';
+      // 主视觉：倒计时天数 / 今天 / 相识天数
+      let icon = '💧';
       let caption = ui.togetherCaption;
-      let heroText = daysSince(payload.loveDate, now).toLocaleString(payload.locale);
+      let heroText = daysSince(payload.meetDate, now).toLocaleString(payload.locale);
       let showUnit = true;
-      let metaText = ui.startedFrom.replace('{date}', payload.loveDate);
+      let metaText = ui.startedFrom.replace('{date}', payload.meetDate);
 
       if (context) {
         icon = typeof context.anniversary.icon === 'string' && context.anniversary.icon ? context.anniversary.icon : icon;
@@ -328,7 +330,7 @@ const sharePayload = {
       ctx.font = `26px ${CARD_FONT}`;
       ctx.fillText(metaText, W / 2, 930);
 
-      // 分隔线 + 爱心
+      // 分隔线 + 水滴
       ctx.strokeStyle = palette.divider;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -337,12 +339,12 @@ const sharePayload = {
       ctx.moveTo(W / 2 + 44, 1020);
       ctx.lineTo(W / 2 + 260, 1020);
       ctx.stroke();
-      drawHeart(ctx, W / 2, 1022, 18, palette.heart);
+      drawDrop(ctx, W / 2, 1022, 16, palette.drop);
 
-      // 底部数据：相恋 / 婚姻时长
+      // 底部数据：相识 / 结伴时长
       const stats = [
-        { label: ui.loveLabel, date: payload.loveDate },
-        { label: ui.marriageLabel, date: payload.marriageDate },
+        { label: ui.meetLabel, date: payload.meetDate },
+        { label: ui.friendLabel, date: payload.friendDate },
       ].filter((item) => item.date);
       const columnXs = stats.length > 1 ? [W * 0.3, W * 0.7] : [W / 2];
       stats.forEach((item, index) => {

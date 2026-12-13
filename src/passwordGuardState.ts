@@ -1,6 +1,6 @@
 import type { PasswordConfig } from './config';
 
-const DEFAULT_WELCOME_MESSAGE = '欢迎来到我们的专属页面 ♥';
+const DEFAULT_WELCOME_MESSAGE = '欢迎来到我们的专属页面 💙';
 
 export function hasPasswordGuard(config?: PasswordConfig): boolean {
   if (!config?.enabled) return false;

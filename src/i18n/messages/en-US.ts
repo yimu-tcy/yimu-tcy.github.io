@@ -1,5 +1,5 @@
 /**
- * Love Page — English Messages
+ * Friend Page — English Messages
  */
 
 import type { LocaleMessages } from '../utils';
@@ -7,8 +7,9 @@ import type { LocaleMessages } from '../utils';
 export const MESSAGES_EN_US: LocaleMessages = {
   sections: {
     todaySummary: 'Today Summary',
-    timers: 'Time Marks',
+    timers: 'Time Together',
     timeline: 'Our Story',
+    letters: 'Letters',
     anniversary: 'Anniversaries',
     wishes: 'Wish List',
     stats: 'Our Numbers',
@@ -26,7 +27,7 @@ export const MESSAGES_EN_US: LocaleMessages = {
     close: 'Close',
   },
   footer: {
-    madeWithLove: 'Made with Love',
+    madeWithCare: 'Made with care',
     viewOnGithub: 'View on GitHub',
   },
   loader: {
@@ -34,25 +35,25 @@ export const MESSAGES_EN_US: LocaleMessages = {
   },
   password: {
     title: 'Private Space',
-    hint: 'Please enter our special password',
-    placeholder: 'Enter password',
-    success: 'Welcome to our special space ❤️',
-    error: 'The password seems incorrect, please try again?',
+    hint: 'Please enter our secret passphrase',
+    placeholder: 'Enter passphrase',
+    success: 'Welcome back to our space 💙',
+    error: "That doesn't look right, please try again?",
     submit: 'Confirm',
     rateLimitMessage: 'Too many attempts, please try again in {seconds} seconds',
   },
   todaySummary: {
     title: 'Today Summary',
-    greeting: 'Welcome to our special page ♥',
-    returning: 'Welcome back, have a wonderful day ♥',
+    greeting: 'Welcome to our page 💙',
+    returning: "Welcome back — let's make today a good one 💙",
     defaultPrimary: 'Today is worth remembering too.',
-    defaultSecondary: 'Capture the moment, generate a memorial card together.',
+    defaultSecondary: 'Capture the moment, make a memorial card together.',
     todayPrimary: 'Today is our {displayLabel}',
     todaySecondary: "Don't forget to save a memorial card for today.",
     soonPrimary: '{gap} days until our {displayLabel}',
     soonSecondary: 'The special day is approaching, prepare a card in advance.',
     upcomingPrimary: 'Next special day: {displayLabel}',
-    upcomingSecondary: '{gap} days left, let\'s record today first.',
+    upcomingSecondary: "{gap} days left, let's record today first.",
     greetingTime: {
       morning: 'Good morning, ',
       noon: 'Good afternoon, ',
@@ -62,7 +63,7 @@ export const MESSAGES_EN_US: LocaleMessages = {
     },
   },
   share: {
-    title: 'Share Card',
+    title: 'Memorial Card',
     download: 'Download Image',
     close: 'Close',
     closePreview: 'Close Preview',
@@ -71,16 +72,16 @@ export const MESSAGES_EN_US: LocaleMessages = {
     countdownCaption: 'until our {displayLabel}',
     todayCaption: 'Happy {displayLabel}',
     todayHero: 'Today',
-    togetherCaption: 'Together for',
-    loveLabel: 'In love',
-    marriageLabel: 'Married',
+    togetherCaption: 'Friends for',
+    meetLabel: 'Known',
+    friendLabel: 'Buddies',
     durationValue: '{years}y {days}d',
-    footerText: 'Love Page · Memorial Card',
-    previewSubtitle: 'Download and share with family to capture this moment.',
+    footerText: 'Friend Page · Memorial Card',
+    previewSubtitle: 'Download and share it with friends to capture this moment.',
   },
   stats: {
-    loveDays: 'Days in Love',
-    marriageDays: 'Days Married',
+    meetDays: 'Days Known',
+    friendDays: 'Days as Buddies',
     milestoneCount: 'Milestones',
     photoCount: 'Photo Memories',
     wishCompletion: 'Wish Completion',
@@ -103,11 +104,23 @@ export const MESSAGES_EN_US: LocaleMessages = {
     clickToClose: 'Click anywhere to close',
     suffix: ' Anniversary',
     templates: {
-      normal: '✨ {gap} days until our {displayLabel}',
+      normal: '🌊 {gap} days until our {displayLabel}',
       soon: '💫 Just {gap} days until {displayLabel}!',
       today: '🎉 Today is our {displayLabel}! 🎉',
       celebrate: 'Happy {displayLabel}',
     },
+  },
+  letters: {
+    open: 'Open this letter',
+    close: 'Close',
+    to: 'to',
+    imageCount: '{count} pages',
+    audio: 'Reading',
+    play: 'Play reading',
+    pause: 'Pause reading',
+    prevImage: 'Previous page',
+    nextImage: 'Next page',
+    imageFallback: 'Letter photo',
   },
   photoWall: {
     title: 'Photo Wall',
@@ -133,8 +146,8 @@ export const MESSAGES_EN_US: LocaleMessages = {
     },
   },
   seo: {
-    keywordsTemplate: 'Anniversary,Love Story,Relationship,Memories,{boy},{girl},{motto}',
-    descriptionTemplate: "{boy} & {girl}'s Love Page · {motto}",
+    keywordsTemplate: 'Friendship,Anniversary,Memories,{nameA},{nameB},{motto}',
+    descriptionTemplate: "{nameA} & {nameB}'s Friend Page · {motto}",
   },
   timers: {
     years: 'years',
@@ -142,8 +155,8 @@ export const MESSAGES_EN_US: LocaleMessages = {
     hours: 'h',
     minutes: 'm',
     seconds: 's',
-    datingLabel: 'Time in Love',
-    marriageLabel: 'Time Married',
+    meetLabel: 'Time Known',
+    friendLabel: 'Time as Buddies',
   },
   timeline: {
     ariaLabel: 'Our story timeline',

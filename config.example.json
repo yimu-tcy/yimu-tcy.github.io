@@ -1,48 +1,53 @@
 {
-  "boy": "Mr Li",
-  "girl": "Mrs Wang",
-  "loveDate": "2020-01-01",
-  "marriageDate": "2022-05-20",
+  "nameA": "阿澄",
+  "nameB": "小汐",
+  "meetDate": "2016-09-01",
+  "friendDate": "2017-06-18",
   "milestones": [
     {
-      "date": "2020-01-01",
-      "label": "相恋",
-      "icon": "💕",
-      "story": "那天我们在一起了，从此每一天都多了一份牵挂。"
+      "date": "2016-09-01",
+      "label": "初次相识",
+      "icon": "💧",
+      "story": "在图书馆同时伸手去够同一本书，抬头相视一笑。那天起，多了一个随时可以喊出来的人。"
     },
     {
-      "date": "2022-05-20",
-      "label": "领证",
-      "icon": "💑",
-      "story": "拿着小红本走出民政局，阳光正好。从此我们是法律意义上的「我们」了。"
+      "date": "2017-06-18",
+      "label": "成为挚友",
+      "icon": "🌊",
+      "story": "一场从傍晚聊到天亮的通宵，我们决定把彼此写进各自往后的人生。"
     },
     {
-      "date": "2022-10-01",
-      "label": "婚礼",
-      "icon": "💍",
-      "story": "在亲友的见证下，我们许下誓言。"
+      "date": "2018-07-21",
+      "label": "第一次看海",
+      "icon": "🏖️",
+      "story": "第一次一起去看海。浪把脚印抹平，又一遍遍送回来，像在说：来日方长。"
     },
     {
-      "date": "2023-01-15",
-      "label": "蜜月",
-      "icon": "✈️",
-      "story": "第一次一起远行，留下美好回忆。"
+      "date": "2021-06-30",
+      "label": "毕业不散",
+      "icon": "🎓",
+      "story": "在车站拥抱告别，各奔东西，说好每年至少见一次——后来真的没断过。"
+    },
+    {
+      "date": "2024-09-01",
+      "label": "十年之约",
+      "icon": "🐚",
+      "story": "相识十年，我们把写着心愿的瓶子埋进沙滩，约好下一个十年再来挖。"
     }
   ],
   "quotes": [
-    "始于初见，止于终老",
-    "愿有岁月可回首，且以深情共白头",
-    "斯人若彩虹，遇上方知有",
-    "春风十里，不如你",
-    "与君初相识，犹如故人归",
-    "愿得一心人，白首不相离",
-    "十年如一日，一日胜十年",
-    "柴米油盐是你，星辰大海也是你",
-    "执子之手，与子偕老",
-    "岁月漫长，有你便是归途",
-    "从青丝到白发，从心动到心安",
-    "一屋两人三餐四季，十年如故",
-    "平淡日子里，你是最温柔的惊喜"
+    "海内存知己，天涯若比邻",
+    "君子之交淡如水，清而长流",
+    "相知无远近，万里尚为邻",
+    "山河不足重，重在遇知己",
+    "桃花潭水深千尺，不及汪伦送我情",
+    "同声相应，同气相求",
+    "愿岁并谢，与长友兮",
+    "人生得一知己足矣",
+    "与朋友交，言而有信",
+    "流水不争先，争的是滔滔不绝",
+    "各忙各的，也各自挂念",
+    "山高水长，我们后会有期"
   ],
   "music": {
     "enabled": false,
@@ -55,34 +60,34 @@
     "smartShuffleWindow": 3,
     "tracks": []
   },
-  "secretMessage": "感谢相遇，余生请多指教。♥",
+  "secretMessage": "谢谢你在。愿我们的友情像海：深而不语，久而不散。🌊",
   "photos": [
     {
-      "url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=400&fit=crop",
-      "caption": "婚礼"
+      "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "caption": "看海"
     },
     {
-      "url": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=400&fit=crop",
-      "caption": "相伴"
+      "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=400&fit=crop",
+      "caption": "浪花"
     },
     {
-      "url": "https://images.unsplash.com/photo-1529634002551-f0d0d940c0e5?w=400&h=400&fit=crop",
-      "caption": "誓言"
+      "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "caption": "同行"
     },
     {
-      "url": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=400&fit=crop",
-      "caption": "牵手"
+      "url": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&h=400&fit=crop",
+      "caption": "远行"
     },
     {
-      "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0e9?w=400&h=400&fit=crop",
-      "caption": "幸福"
+      "url": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=400&fit=crop",
+      "caption": "湖畔"
     }
   ],
   "googleAnalyticsId": "",
-  "siteUrl": "https://love.example.com",
-  "siteName": "Love Page",
+  "siteUrl": "https://friend.example.com",
+  "siteName": "Friend Page",
   "siteLocale": "zh-CN",
-  "seoDescription": "Mr Li 与 Mrs Wang 专属爱页面 · 相恋于 2020，结婚于 2022，始于初见，止于终老。记录我们的恋爱与婚姻时光、里程碑故事与纪念日倒计时。",
+  "seoDescription": "阿澄 与小汐 的专属友情页 · 相识于 2016，结伴于 2017，海内存知己，天涯若比邻。记录我们的同行时光、里程碑故事与纪念日倒计时。",
   "siteImage": "/og.png",
   "siteLogo": "/favicon.svg",
   "iosStartupImages": [
@@ -95,92 +100,143 @@
       "media": "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)"
     }
   ],
-  "shareTemplates": ["classic", "minimal", "romantic"],
+  "shareTemplates": [
+    "classic",
+    "minimal",
+    "wave"
+  ],
   "statsMode": "hybrid",
   "stats": [
     {
-      "label": "一起旅行",
-      "value": 12,
-      "icon": "✈️"
+      "label": "一起看过的海",
+      "value": 6,
+      "icon": "🌊"
     },
     {
       "label": "共同爱好",
-      "value": 8,
-      "icon": "🎯"
+      "value": 9,
+      "icon": "🎧"
     },
     {
       "label": "纪念日",
-      "value": 2,
-      "icon": "💕"
+      "value": 3,
+      "icon": "💙"
     }
   ],
   "wishes": [
     {
-      "text": "一起去冰岛看极光",
+      "text": "一起去看一次极光",
       "done": false
     },
     {
-      "text": "每年拍一张合影",
+      "text": "每年至少看一次海",
       "done": true
     },
     {
-      "text": "一起学一门新技能",
+      "text": "合开一间小书店",
       "done": false
     }
   ],
   "timers": [
     {
-      "label": "相恋时光",
-      "icon": "💕",
-      "date": "2020-01-01"
+      "label": "相识时光",
+      "icon": "💧",
+      "date": "2016-09-01"
     },
     {
-      "label": "婚姻时光",
-      "icon": "💍",
-      "date": "2022-05-20"
+      "label": "结伴时光",
+      "icon": "🌊",
+      "date": "2017-06-18"
+    }
+  ],
+  "letters": [
+    {
+      "title": "写给你的第一封信",
+      "date": "2016-10-09",
+      "from": "小汐",
+      "to": "阿澄",
+      "summary": "那天在图书馆，你替我占了靠窗的位置。",
+      "text": "那天在图书馆，你替我占了靠窗的位置。\n阳光落在书页上，我忽然觉得，原来有人等我，是这样一件安静的事。\n\n后来我们走过很多地方，看过很多次海，我还是常常想起那个下午。\n那时候我们都不太会说话，却把彼此写进了往后的人生里。\n\n谢谢你，一直都在。",
+      "images": [
+        {
+          "src": "/letters/sample-letter-1.png",
+          "alt": "手写信第一页"
+        },
+        {
+          "src": "/letters/sample-letter-2.png",
+          "alt": "手写信第二页"
+        }
+      ],
+      "audio": {
+        "src": "/letters/sample-reading.mp3",
+        "title": "示例朗读 · 请替换为你的录音"
+      }
+    },
+    {
+      "title": "从海边寄出的明信片",
+      "date": "2018-07-24",
+      "from": "阿澄",
+      "to": "小汐",
+      "summary": "浪很大，风把信纸吹得哗哗响。",
+      "text": "浪很大，风把信纸吹得哗哗响。\n我坐在防波堤上，想到你说过想听海。于是录了一段，连同这张明信片，一起寄给你。\n\n等你来，我们再来看一次。",
+      "images": [
+        {
+          "src": "/letters/sample-postcard.png",
+          "alt": "海边寄来的明信片"
+        }
+      ]
     }
   ],
   "includeDefaultAnniversaries": false,
   "anniversaries": [
     {
-      "label": "相恋纪念日",
-      "icon": "💕",
-      "date": "2020-01-01",
+      "label": "相识纪念日",
+      "icon": "💧",
+      "date": "2016-09-01",
       "easterEggTemplates": {
-        "soon": "💗 距离我们的{displayLabel}还有{gap}天，期待更多美好时光~",
-        "today": "💗 今天是我们的{displayLabel}，感谢陪伴，爱你如初！",
-        "celebrate": "{displayLabel}快乐！愿我们的爱永远甜蜜如初见~"
+        "soon": "💧 距离我们的{displayLabel}还有{gap}天，浪花已经先到啦~",
+        "today": "💧 今天是我们的{displayLabel}，谢谢你还在。",
+        "celebrate": "{displayLabel}快乐！愿我们还能随时喊对方出来。"
       }
     },
     {
-      "label": "结婚纪念日",
-      "icon": "💍",
-      "date": "2022-05-20",
+      "label": "结伴纪念日",
+      "icon": "🌊",
+      "date": "2017-06-18",
       "easterEggTemplates": {
-        "soon": "💍 {gap}天后就是{displayLabel}，一起憧憬下个纪念日~",
-        "today": "💍 今天是我们的{displayLabel}，感谢携手同行！",
-        "celebrate": "{displayLabel}快乐！愿此生执子之手，与子偕老。"
+        "soon": "🌊 {gap}天后就是{displayLabel}，一起把今年也过成好故事~",
+        "today": "🌊 今天是我们的{displayLabel}，感谢一路同行！",
+        "celebrate": "{displayLabel}快乐！愿我们山高水长，各自精彩又彼此在场。"
       }
     },
     {
-      "label": "蜜月纪念日",
-      "icon": "✈️",
-      "date": "2023-01-15",
+      "label": "看海纪念日",
+      "icon": "🏖️",
+      "date": "2018-07-21",
       "easterEggTemplates": {
-        "soon": "✈️ 再过 {gap} 天就是{displayLabel}，期待下一次旅行~",
-        "today": "✈️ 今天就是{displayLabel}，纪念我们的第一次远行！",
-        "celebrate": "{displayLabel}快乐，愿我们永远在路上"
+        "soon": "🏖️ 再过 {gap} 天就是{displayLabel}，今年去哪儿听浪？",
+        "today": "🏖️ 今天就是{displayLabel}，纪念我们的第一次远行！",
+        "celebrate": "{displayLabel}快乐，愿我们永远说走就走"
       }
     }
   ],
   "anniversaryCountdownThreshold": 10,
   "anniversarySortOrder": "asc",
   "loadingLabel": "正在为你准备...",
-  "sectionOrder": ["todaySummary", "stats", "timers", "timeline", "anniversary", "wishes"],
+  "sectionOrder": [
+    "todaySummary",
+    "stats",
+    "timers",
+    "timeline",
+    "letters",
+    "anniversary",
+    "wishes"
+  ],
   "sections": {
     "todaySummary": true,
     "stats": true,
     "timeline": true,
+    "letters": true,
     "timers": true,
     "anniversary": true,
     "wishes": true,
@@ -192,14 +248,14 @@
     "noIndex": true
   },
   "defaultTheme": "dark",
-  "welcomeMessage": "欢迎来到我们的专属页面 ♥",
+  "welcomeMessage": "欢迎来到我们的专属页面 💙",
   "enableWelcomeMessage": true,
   "passwordConfig": {
     "enabled": false,
     "password": "",
-    "hint": "请输入访问密码",
-    "successMessage": "欢迎进入我们的专属空间 ❤️",
-    "errorMessage": "密码好像不太对哦，再试试看？",
+    "hint": "请输入我们的专属暗号",
+    "successMessage": "欢迎回到我们的专属空间 💙",
+    "errorMessage": "暗号好像不太对哦，再试试看？",
     "bruteForceProtection": {
       "enabled": true,
       "freeAttempts": 5,

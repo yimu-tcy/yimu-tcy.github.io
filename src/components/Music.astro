@@ -182,7 +182,7 @@ const modeLabel = ui.modes;
       }
       .v-bar {
         width: 2px;
-        background: var(--music-accent, var(--pink, #ff6b9d));
+        background: var(--music-accent, var(--aqua, #4aa8ff));
         height: 30%;
         border-radius: 1px;
       }
@@ -358,7 +358,7 @@ const modeLabel = ui.modes;
       let playMode = normalizeMode(initialPlayMode);
       let history = [];
       let recent = [];
-      const store = window.__LOVE_STORE__;
+      const store = window.__FRIEND_STORE__;
 
       function normalizeMode(mode) {
         return MODE_CYCLE.includes(mode) ? mode : 'single';

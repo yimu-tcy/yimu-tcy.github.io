@@ -13,7 +13,7 @@ const { config, messages } = Astro.props;
 const quotes = resolveQuotes(config);
 const payload = {
   quotes,
-  secretMessage: config.secretMessage || '♥',
+  secretMessage: config.secretMessage || '💙',
   expectedPassword: config.passwordConfig?.password || '',
   enableWelcomeMessage: config.enableWelcomeMessage !== false,
   defaultWelcomeMessage: resolveUnlockToastMessage(undefined, config.welcomeMessage),

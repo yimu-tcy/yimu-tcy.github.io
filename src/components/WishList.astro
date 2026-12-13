@@ -40,7 +40,7 @@ const sectionTitle = messages?.sections.wishes || '愿望清单';
     (function initWishList() {
       const container = document.getElementById('wishListSection');
       if (!container) return;
-      const store = window.__LOVE_STORE__;
+      const store = window.__FRIEND_STORE__;
 
       function loadState() {
         try {

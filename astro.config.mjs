@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import playformCompress from '@playform/compress';
 
 export default defineConfig({
-  site: 'https://love.example.com',
+  site: 'https://yimu-tcy.github.io',
   vite: {
     plugins: [tailwindcss()],
   },

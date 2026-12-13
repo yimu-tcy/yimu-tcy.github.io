@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://love.example.com/sitemap-index.xml
+Sitemap: https://yimu-tcy.github.io/sitemap-index.xml

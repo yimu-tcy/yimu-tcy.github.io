@@ -12,6 +12,35 @@ export interface Photo {
   caption?: string;
 }
 
+export interface LetterImage {
+  src: string;
+  alt?: string;
+}
+
+export interface LetterAudio {
+  src: string;
+  title?: string;
+}
+
+export interface Letter {
+  /** 信件标题 */
+  title: string;
+  /** 写信日期，建议 YYYY-MM-DD */
+  date?: string;
+  /** 写信人 */
+  from?: string;
+  /** 收信人 */
+  to?: string;
+  /** 列表中的摘要，未设置时取正文开头 */
+  summary?: string;
+  /** 信件正文，换行会渲染为段落 */
+  text?: string;
+  /** 信件照片 / 扫描件 */
+  images?: LetterImage[];
+  /** 朗读音频 */
+  audio?: LetterAudio;
+}
+
 export interface TimeMark {
   label: string;
   icon: string;
@@ -58,7 +87,7 @@ export interface MusicTrack {
 }
 
 export type StatsMode = 'auto' | 'manual' | 'hybrid';
-export type SectionKey = 'todaySummary' | 'stats' | 'timers' | 'timeline' | 'anniversary' | 'wishes';
+export type SectionKey = 'todaySummary' | 'stats' | 'timers' | 'timeline' | 'letters' | 'anniversary' | 'wishes';
 export type MusicPlayMode = 'single' | 'sequence' | 'shuffle';
 export type MusicStartPolicy = 'first' | 'last' | 'random';
 
@@ -97,10 +126,10 @@ export interface PasswordConfig {
 }
 
 export interface Config {
-  boy: string;
-  girl: string;
-  loveDate: string;
-  marriageDate: string;
+  nameA: string;
+  nameB: string;
+  meetDate: string;
+  friendDate: string;
   milestones: Milestone[];
   motto?: string;
   quotes: string[];
@@ -121,6 +150,7 @@ export interface Config {
   /** 是否在数字区显示本机访问次数，默认 false */
   statsShowVisitCount?: boolean;
   wishes?: WishItem[];
+  letters?: Letter[];
   timers?: TimeMark[];
   anniversaries?: AnniversaryMark[];
   includeDefaultAnniversaries?: boolean;
@@ -134,6 +164,7 @@ export interface Config {
     todaySummary?: boolean;
     stats?: boolean;
     timeline?: boolean;
+    letters?: boolean;
     timers?: boolean;
     anniversary?: boolean;
     wishes?: boolean;

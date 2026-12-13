@@ -1,30 +1,30 @@
-# Love Page
+# Friend Page
 
 <p align="center">
-  <strong>为爱而生 · 记录你们的每一个重要时刻</strong><br>
-  <sub>相恋时光 · 里程碑故事 · 纪念日倒计时 · 一键生成纪念卡</sub>
+  <strong>为知己而作 · 记录你们一起走过的每一段水路</strong><br>
+  <sub>相识时光 · 里程碑故事 · 纪念日倒计时 · 一键生成纪念卡</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/funnyzak/love-page/stargazers">
-    <img src="https://img.shields.io/github/stars/funnyzak/love-page?style=social" alt="GitHub stars">
+  <a href="https://github.com/yimu-tcy/friend-page/stargazers">
+    <img src="https://img.shields.io/github/stars/yimu-tcy/friend-page?style=social" alt="GitHub stars">
   </a>
-  <a href="https://github.com/funnyzak/love-page/network/members">
-    <img src="https://img.shields.io/github/forks/funnyzak/love-page?style=social" alt="GitHub forks">
+  <a href="https://github.com/yimu-tcy/friend-page/network/members">
+    <img src="https://img.shields.io/github/forks/yimu-tcy/friend-page?style=social" alt="GitHub forks">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/funnyzak/love-page/releases">
-    <img src="https://img.shields.io/github/v/release/funnyzak/love-page?include_prereleases" alt="Release">
+  <a href="https://github.com/yimu-tcy/friend-page/releases">
+    <img src="https://img.shields.io/github/v/release/yimu-tcy/friend-page?include_prereleases" alt="Release">
   </a>
-  <a href="https://github.com/funnyzak/love-page/issues">
-    <img src="https://img.shields.io/github/issues/funnyzak/love-page" alt="Issues">
+  <a href="https://github.com/yimu-tcy/friend-page/issues">
+    <img src="https://img.shields.io/github/issues/yimu-tcy/friend-page" alt="Issues">
   </a>
-  <a href="https://github.com/funnyzak/love-page/actions/workflows/deploy.yml">
-    <img src="https://github.com/funnyzak/love-page/actions/workflows/deploy.yml/badge.svg" alt="Build">
+  <a href="https://github.com/yimu-tcy/friend-page/actions/workflows/deploy.yml">
+    <img src="https://github.com/yimu-tcy/friend-page/actions/workflows/deploy.yml/badge.svg" alt="Build">
   </a>
-  <img src="https://img.shields.io/github/license/funnyzak/love-page" alt="License">
+  <img src="https://img.shields.io/github/license/yimu-tcy/friend-page" alt="License">
 </p>
 
 <p align="center">
@@ -35,13 +35,24 @@
 
 ---
 
+> 第一次使用？先读 [完整使用教程](./docs/guide.md)：环境准备 → 改内容 → 加信笺 → 部署上线。
+
+## 设计基调
+
+整站是一块会呼吸的水域：深海蓝打底，波光青作高光，深色模式像夜里的海面，浅色模式像被日光照透的浅滩。
+
+- **配色**：`--aqua` 主蓝、`--aqua-light` 天光、`--spray` 浪花高光，深色底 `#05101f`，浅色底 `#f3fbff`
+- **开场**：一滴水沿着轮廓被画出，再缓缓晕开
+- **交互**：点击页面泛起涟漪，背景有气泡持续上浮，时间线末端是一朵浪
+- **纪念日**：临近的日子会有波光呼吸效果的边框，当天有全屏庆祝彩蛋
+- **纪念卡**：竖版 3:4，蓝调渐变 + 水滴分隔，适合朋友圈与聊天窗口
+- **信笺**：信纸质感阅读层，左边信件照片、右边正文与朗读播放器，支持翻页与拖动进度
+
 ## 预览
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0c74a0b6-5a9f-484d-a92e-e89f36f1f496" alt="Love Page Preview" width="80%">
+  <img src="./public/og.png" alt="Friend Page Preview" width="80%">
 </p>
-
-**中文站演示**: [love.gp.yycc.dev](https://love.gp.yycc.dev) · **English Demo**: [love-page-en.vercel.app](https://love-page-en.vercel.app/)
 
 ---
 
@@ -52,8 +63,8 @@
 ```bash
 # 1. Fork 本仓库
 # 2. 设置 Secrets：Settings → Secrets → Actions → New secret
-#    Name: LOVE_CONFIG_JSON
-#    Value: {"boy":"你的名字","girl":"TA的名字","loveDate":"2020-01-01"}
+#    Name: FRIEND_CONFIG_JSON
+#    Value: {"nameA":"你的名字","nameB":"TA的名字","meetDate":"2016-09-01"}
 # 3. 等待自动部署完成
 ```
 
@@ -61,12 +72,12 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/funnyzak/love-page.git
-cd love-page
+git clone https://github.com/yimu-tcy/friend-page.git
+cd friend-page
 npm install
 
 # 配置并构建
-VITE_LOVE_CONFIG_JSON='{"boy":"你的名字","girl":"TA的名字","loveDate":"2020-01-01"}' npm run build
+VITE_FRIEND_CONFIG_JSON='{"nameA":"你的名字","nameB":"TA的名字","meetDate":"2016-09-01"}' npm run build
 
 # 部署到任意平台
 npx vercel --prod          # Vercel
@@ -83,16 +94,18 @@ npx wrangler pages deploy dist  # Cloudflare
 | 功能 | 描述 |
 |------|------|
 | **今日摘要** | 首屏展示最近纪念日与常用入口 |
-| **时光印记** | 实时显示在一起的年、天、时、分、秒 |
+| **同行时光** | 实时显示相识、结伴的年、天、时、分、秒 |
 | **里程碑时间线** | 横向时间轴展示重要节点与故事 |
 | **纪念日倒计时** | 临近提醒 + 当天全屏庆祝彩蛋 |
 | **纪念卡生成** | 一键生成适合分享的竖版纪念卡 |
+| **信笺** | 旧信照片 + 正文 + 朗读音频，展开成一张可翻页的信纸 |
 | **照片墙** | 大图预览、左右滑动浏览 |
 | **背景音乐** | 自定义歌单，支持多种播放模式 |
 | **主题切换** | 深色/浅色/跟随系统 |
 | **多端适配** | 手机、平板、电脑都能舒适浏览 |
 | **国际化** | 支持中文和英文 |
-| **页面加密** | 可选密码保护，适合私密分享 |
+| **页面加密** | 可选暗号保护，适合私密分享 |
+| **彩蛋** | 连点水波、双击首屏、长按标题都可以唤出秘密文案 |
 
 ---
 
@@ -102,19 +115,40 @@ npx wrangler pages deploy dist  # Cloudflare
 
 ```json
 {
-  "boy": "你的名字",
-  "girl": "TA的名字",
-  "loveDate": "2020-01-01",
-  "marriageDate": "2022-05-20",
+  "nameA": "你的名字",
+  "nameB": "TA的名字",
+  "meetDate": "2016-09-01",
+  "friendDate": "2017-06-18",
   "milestones": [
-    {"date": "2020-01-01", "label": "相恋", "icon": "💕", "story": "在一起的第一天"}
+    {"date": "2016-09-01", "label": "初次相识", "icon": "💧", "story": "在图书馆同时伸手去够同一本书。"}
   ],
-  "quotes": ["始于初见，止于终老"],
-  "secretMessage": "感谢相遇，余生请多指教"
+  "quotes": ["海内存知己，天涯若比邻"],
+  "secretMessage": "谢谢你在，愿我们的友情像海一样长。"
+}
+```
+
+信件素材放在 `public/letters/`，在 `letters` 里引用即可：
+
+```json
+{
+  "letters": [
+    {
+      "title": "写给你的第一封信",
+      "date": "2016-10-09",
+      "from": "小汐",
+      "to": "阿澄",
+      "summary": "那天在图书馆，你替我占了靠窗的位置。",
+      "text": "第一段……\n\n第二段……",
+      "images": [{"src": "/letters/letter-1.jpg", "alt": "手写信第一页"}],
+      "audio": {"src": "/letters/letter-1.mp3", "title": "小汐读给你听"}
+    }
+  ]
 }
 ```
 
 完整配置项请参考 [CONFIG.md](./CONFIG.md) 和 [config.example.json](./config.example.json)。
+
+> 字段约定：`nameA` / `nameB` 是两位好友的称呼，`meetDate` 是相识日，`friendDate` 是成为挚友（或约定结伴）的日子。两者都会用于「同行时光」计时与纪念卡底部数据。
 
 ---
 
@@ -122,9 +156,11 @@ npx wrangler pages deploy dist  # Cloudflare
 
 ### GitHub Pages
 
+从零部署（含仓库名选择、Secret 配置、自定义域名、排错）见 [GitHub Pages 部署指南](./docs/deploy-github-pages.md)。
+
 1. Fork 本仓库
 2. **Settings** → **Pages** → Source 选择 **GitHub Actions**
-3. **Settings** → **Secrets** → **Actions** → 添加 `LOVE_CONFIG_JSON`
+3. **Settings** → **Secrets** → **Actions** → 添加 `FRIEND_CONFIG_JSON`
 
 ### Cloudflare Pages
 
@@ -171,6 +207,22 @@ npx wrangler pages deploy dist  # Cloudflare
 </details>
 
 <details>
+<summary><strong>想换成别的配色？</strong></summary>
+
+主题变量集中在 `src/styles/base.css` 的 `:root`（主色）与 `src/styles/components.css` 顶部（组件色）。改 `--aqua`、`--aqua-light`、`--aqua-deep`、`--spray` 四组即可整体换肤；纪念卡的配色在 `src/components/Share.astro` 的 `memorialCardPalette` 中单独维护。
+</details>
+
+<details>
+<summary><strong>怎么加一封旧信？</strong></summary>
+
+1. 把信件照片、朗读录音放进 `public/letters/`；
+2. 在配置的 `letters` 数组里加一条：`title`、`text`、`images`、`audio` 按需填写，`date` / `from` / `to` 可选；
+3. 重新构建部署。
+
+图片建议用 jpg/png/webp，音频用 mp3/m4a/ogg；正文中的换行会保留，空行分段。没有音频的信件不会显示播放器。
+</details>
+
+<details>
 <summary><strong>构建后样式异常？</strong></summary>
 
 确保 `astro.config.mjs` 中的 `site` 与配置里的 `siteUrl` 一致。
@@ -198,7 +250,7 @@ npm run test    # 运行测试
 ### 目录结构
 
 ```
-love-page/
+friend-page/
 ├── src/
 │   ├── config/          # 配置模块
 │   ├── i18n/            # 国际化
@@ -206,7 +258,8 @@ love-page/
 │   ├── scripts/         # 前端脚本
 │   ├── styles/          # 样式文件
 │   └── pages/           # 页面路由
-├── public/              # 静态资源
+├── public/
+│   └── letters/         # 信件照片与朗读音频
 ├── config.example.json  # 配置示例
 └── CONFIG.md            # 配置文档
 ```
@@ -275,8 +328,8 @@ git push origin feature/amazing-feature
 ---
 
 <p align="center">
-  <a href="https://github.com/funnyzak/love-page/stargazers">
-    <img src="https://api.star-history.com/svg?repos=funnyzak/love-page&type=Date" alt="Star History" width="80%">
+  <a href="https://api.star-history.com/svg?repos=yimu-tcy/friend-page&type=Date">
+    <img src="https://api.star-history.com/svg?repos=yimu-tcy/friend-page&type=Date" alt="Star History" width="80%">
   </a>
 </p>
 

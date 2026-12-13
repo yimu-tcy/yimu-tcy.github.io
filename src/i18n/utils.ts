@@ -1,5 +1,5 @@
 /**
- * Love Page — i18n Utilities
+ * Friend Page — i18n Utilities
  */
 
 import { DEFAULT_LOCALE, isValidLocale, type LocaleCode } from './locales';
@@ -11,6 +11,7 @@ export interface LocaleMessages {
     todaySummary: string;
     timers: string;
     timeline: string;
+    letters: string;
     anniversary: string;
     wishes: string;
     stats: string;
@@ -28,7 +29,7 @@ export interface LocaleMessages {
     close: string;
   };
   footer: {
-    madeWithLove: string;
+    madeWithCare: string;
     viewOnGithub: string;
   };
   loader: {
@@ -73,16 +74,16 @@ export interface LocaleMessages {
     todayCaption: string;
     todayHero: string;
     togetherCaption: string;
-    loveLabel: string;
-    marriageLabel: string;
+    meetLabel: string;
+    friendLabel: string;
     durationValue: string;
     footerText: string;
     previewSubtitle: string;
     closePreview: string;
   };
   stats: {
-    loveDays: string;
-    marriageDays: string;
+    meetDays: string;
+    friendDays: string;
     milestoneCount: string;
     photoCount: string;
     wishCompletion: string;
@@ -118,6 +119,18 @@ export interface LocaleMessages {
     next: string;
     preview: string;
   };
+  letters: {
+    open: string;
+    close: string;
+    to: string;
+    imageCount: string;
+    audio: string;
+    play: string;
+    pause: string;
+    prevImage: string;
+    nextImage: string;
+    imageFallback: string;
+  };
   music: {
     noMusic: string;
     noMusicFile: string;
@@ -144,8 +157,8 @@ export interface LocaleMessages {
     hours: string;
     minutes: string;
     seconds: string;
-    datingLabel: string;
-    marriageLabel: string;
+    meetLabel: string;
+    friendLabel: string;
   };
   timeline: {
     ariaLabel: string;

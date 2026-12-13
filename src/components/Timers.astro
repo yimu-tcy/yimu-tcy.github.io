@@ -22,7 +22,7 @@ const timerUnits = {
 <section class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full max-w-xl sm:max-w-2xl lg:max-w-3xl timers-row reveal-scale" id="timersSection">
   {timers.map((t, i) => (
     <div class="glass flex-1 min-w-[140px] px-5 py-4 text-center timer-card group" data-timer-index={i} data-timer-date={t.date}>
-      <div class="text-pink-300/70 text-xs sm:text-sm mb-2 tracking-wide">{t.icon} {t.label}</div>
+      <div class="text-sky-300/70 text-xs sm:text-sm mb-2 tracking-wide">{t.icon} {t.label}</div>
       <div class="flex items-baseline justify-center gap-1.5 mb-2">
         <span class="timer-val text-3xl sm:text-4xl font-bold leading-none" id={`timer-${i}-years`}>0</span>
         <span class="text-white/50 text-xs">{timerUnits.years}</span>
